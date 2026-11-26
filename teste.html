@@ -1362,6 +1362,48 @@ html,body{overflow-x:clip;max-width:100%}
 }
 @media(max-width:600px) and (prefers-reduced-motion:reduce){body.ft-sec .main>.panel.on{animation:none}}
 
+/* ═════ FT2 Lote 8 ═════ */
+/* menu da conta */
+.ft8-menu{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.ft8-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.ft8-h b{display:block;font-family:var(--fd);font-size:18px;line-height:1.25;word-break:break-word}
+.ft8-h span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.ft8-v{font-family:var(--fd);font-weight:700;font-size:18px;white-space:nowrap}
+.ft8-ops{display:flex;flex-direction:column;gap:8px}
+.ft8-op{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--border);
+  background:var(--inp);color:var(--text);font:600 15px var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ft8-op:active{transform:scale(.99)}
+.ft8-op.ok{background:var(--g1);border-color:var(--g1);color:#fff}
+.ft8-op.perigo{color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,var(--border))}
+.ft8-op.ft8-fechar{margin-top:10px;text-align:center;background:transparent;color:var(--muted)}
+.ft8-op:focus-visible{outline:2px solid var(--g1);outline-offset:2px}
+
+/* linha da agenda que abre o menu */
+.cal-conta-item.ft8-toca{cursor:pointer}
+.cal-conta-item.ft8-toca .cal-conta-info{cursor:pointer}
+.ft8-mais{color:var(--g1);font-weight:600}
+
+/* blocos recolhíveis (pasta / pagas) */
+.ft8-g{border:1px solid var(--border);border-radius:14px;margin:8px 0;background:var(--card);overflow:hidden}
+.ft8-gh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;
+  background:transparent;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ft8-gt b{display:block;font-size:14px;font-weight:700}
+.ft8-gt small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.ft8-chev{display:flex;color:var(--muted);transition:transform .2s;flex-shrink:0}
+.ft8-g.aberto .ft8-chev{transform:rotate(90deg)}
+.ft8-gc{display:none;padding:0 10px 6px;position:relative}
+.ft8-g.aberto .ft8-gc{display:block}
+.ft8-gc .cal-conta-item:last-child{border-bottom:0}
+
+/* abrir mais rápido: cópia do aparelho na tela enquanto a nuvem carrega */
+#ft8-capa{position:fixed;inset:0;z-index:950;display:flex;justify-content:center;align-items:flex-start;
+  padding-top:calc(env(safe-area-inset-top) + 64px);background:transparent}
+.ft8-pilula{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--toast);color:#fff;
+  font:600 13px var(--font);box-shadow:var(--sh)}
+.ft8-pilula i{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:ft8gira .8s linear infinite}
+@keyframes ft8gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ft8-pilula i{animation:none}.ft8-chev{transition:none}}
+
 </style>
 </head>
 <body>
@@ -8000,6 +8042,440 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
   // virou computador/tablet: tudo volta como era
   try{ mq.addEventListener('change',()=>{ if(!mq.matches) document.body.classList.remove('ft-sec','ft-grupo-contas'); pintar(); }); }catch(e){}
   pintar();
+})();
+</script>
+
+<script>
+// ═════════ FT2 — Lote 8. Fluidez: menu da conta, aviso de repetida, agenda mais limpa, abrir mais rápido. ═════════
+// Pagar/desmarcar usam as MESMAS funções dos botões "Pagar". Nada muda no formato dos dados da nuvem.
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}};
+  const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+  const lsDel=k=>{try{localStorage.removeItem(k);}catch(e){}};
+  const num=v=>Number(v)||0;
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const cartaoDe=id=>(S.cartoes||[]).find(c=>c.id===id)||null;
+  const parcDe=id=>(S.parcelas||[]).find(p=>p.id===id)||null;
+  const fixoDe=id=>(S.fixos||[]).find(f=>f.id===id)||null;
+  const pastaNome=id=>{ try{ const p=id&&_pastaPorId(id); return p?p.nome:''; }catch(e){ return ''; } };
+
+  function envolver(nome,antes,depois){
+    const orig=window[nome]; if(typeof orig!=='function'||orig['_ft8_'+nome]) return;
+    const novo=function(){
+      if(antes){ try{ antes.apply(this,arguments); }catch(e){ console.error('FT8 antes '+nome,e); } }
+      const r=orig.apply(this,arguments);
+      if(depois){ try{ depois.apply(this,arguments); }catch(e){ console.error('FT8 gancho '+nome,e); } }
+      return r;
+    };
+    novo['_ft8_'+nome]=true; window[nome]=novo;
+  }
+  function redesenhar(){
+    try{ updAll(); }catch(e){ console.error(e); }
+    try{ renderAgenda(); }catch(e){}
+  }
+
+  // ════ 0. Neon (e todo cartão): parcela feita no cartão já está DENTRO da fatura ════
+  // Antes a agenda mostrava a parcela sozinha E a fatura com ela dentro (aparecia 2x).
+  // Agora a parcela de cartão só aparece dentro da "Fatura <cartão>". Saldo e fatura não mudam.
+  (function(){
+    const orig=window.contasDoDia; if(typeof orig!=='function'||orig._ft8) return;
+    const novo=function(){
+      const cs=orig.apply(this,arguments)||[];
+      try{
+        return cs.filter(c=>{
+          if(c.tipo!=='parcela') return true;
+          const p=parcDe(c.pid); if(!p||!p.cartaoId) return true;
+          const ct=cartaoDe(p.cartaoId);
+          return !(ct&&ct.venc); // cartão existe e tem fatura na agenda → a parcela vai dentro dela
+        });
+      }catch(e){ console.error('FT8 contas do dia',e); return cs; }
+    };
+    novo._ft8=true; window.contasDoDia=novo;
+  })();
+
+  // ════ folha de baixo (menu) ════
+  function folha(html,aoMontar){
+    const bk=document.createElement('div'); bk.className='ft-sheet-bk op ft8-bk'; bk.style.zIndex='1000';
+    bk.innerHTML=`<div class="ft-sheet ft8-menu" role="dialog" aria-modal="true">${html}</div>`;
+    const fechar=()=>{ bk.remove(); document.removeEventListener('keydown',tecla); };
+    const tecla=e=>{ if(e.key==='Escape') fechar(); };
+    bk.addEventListener('click',e=>{ if(e.target===bk) fechar(); });
+    document.addEventListener('keydown',tecla);
+    document.body.appendChild(bk);
+    if(aoMontar) aoMontar(bk,fechar);
+    return fechar;
+  }
+  const btn=(acao,txt,cls)=>`<button type="button" class="ft8-op${cls?' '+cls:''}" data-a="${acao}">${txt}</button>`;
+
+  // ════ 1. apagar com "Desfazer" (mesmo efeito dos botões 🗑️ que já existem) ════
+  async function apagarParcela(id){
+    const p=parcDe(id); if(!p) return false;
+    const pagas=(p.pagas||[]).length, tot=parseInt(p.total)||1;
+    const ok=await ftConfirm(`Excluir "${p.desc}"?\nApaga a compra inteira: ${tot}× de ${fmtM(num(p.valor))}.`+
+      (pagas?`\n${pagas} pagamento${pagas>1?'s':''} já marcado${pagas>1?'s':''} some${pagas>1?'m':''} junto.`:'')+
+      `\nLogo depois aparece "Desfazer", se precisar.`);
+    if(!ok) return false;
+    const idx=S.parcelas.findIndex(x=>x.id===id); if(idx<0) return false;
+    const copia=clone(S.parcelas[idx]);
+    S.parcelas.splice(idx,1);
+    try{ if(_parcExpanded===id) _parcExpanded=null; }catch(e){}
+    save(); redesenhar();
+    ftUndoToast(`🗑️ Excluída: ${copia.desc}`,()=>{
+      if(S.parcelas.some(x=>x.id===id)) return;
+      S.parcelas.splice(Math.min(idx,S.parcelas.length),0,copia); save(); redesenhar();
+    });
+    return true;
+  }
+  async function apagarFixo(id){
+    const f=fixoDe(id); if(!f) return false;
+    const ok=await ftConfirm(`Excluir "${f.nome}"?\nSai dos fixos de todos os meses (${fmtM(num(f.valor))} por mês).\nLogo depois aparece "Desfazer", se precisar.`);
+    if(!ok) return false;
+    const idx=S.fixos.findIndex(x=>x.id===id); if(idx<0) return false;
+    const copia=clone(S.fixos[idx]);
+    S.fixos.splice(idx,1); save(); redesenhar();
+    ftUndoToast(`🗑️ Excluído: ${copia.nome}`,()=>{
+      if(S.fixos.some(x=>x.id===id)) return;
+      S.fixos.splice(Math.min(idx,S.fixos.length),0,copia); save(); redesenhar();
+    });
+    return true;
+  }
+
+  // ════ 1. menu da conta ════
+  // info: {tipo:'parcela'|'fixo'|'fatura'|'emprestimo', id, mes?, ano?, cartao?}
+  function linhaParcela(p,mes,ano){
+    const partes=[];
+    if(p.dataIni&&mes&&ano){
+      const di=new Date(p.dataIni+'T12:00:00');
+      const i=(ano-di.getFullYear())*12+(mes-1-di.getMonth())+1;
+      if(!isNaN(i)&&i>=1) partes.push(`parcela ${i} de ${p.total||'?'}`);
+    } else partes.push(`${p.total||'?'} parcelas`);
+    if(p.diaVenc) partes.push(`dia ${p.diaVenc}`);
+    const ct=p.cartaoId&&cartaoDe(p.cartaoId); if(ct) partes.push(`cartão ${esc(ct.nome)}`);
+    const pn=pastaNome(p.pastaId); if(pn) partes.push(`📁 ${esc(pn)}`);
+    return partes.join(' · ');
+  }
+  function pagoNoMes(info){
+    if(!info.mes) return null;
+    if(info.tipo==='parcela'){ const p=parcDe(info.id); return !!(p&&(p.pagas||[]).some(x=>+x.mes===+info.mes&&+x.ano===+info.ano)); }
+    if(info.tipo==='fixo') return (S.fixosPagos||[]).some(fp=>fp.id===info.id&&+fp.mes===+info.mes&&+fp.ano===+info.ano);
+    return null;
+  }
+  function proxMesParcela(p){
+    const h=new Date(); let m=h.getMonth()+1, a=h.getFullYear();
+    for(let k=0;k<36;k++){
+      let ativa=true; try{ ativa=_parcAtivaMes(p,m,a); }catch(e){}
+      const paga=(p.pagas||[]).some(x=>+x.mes===m&&+x.ano===a);
+      if(ativa&&!paga) return [m,a];
+      m++; if(m>12){ m=1; a++; }
+    }
+    return [h.getMonth()+1,h.getFullYear()];
+  }
+  window.ftContaMenu=function(info){
+    try{
+      if(!info) return;
+      let titulo='',valor=0,sub='',acoes='';
+      const pago=pagoNoMes(info);
+      const quando=info.mes?` em ${MESES[info.mes-1].toLowerCase()}`:'';
+      if(info.tipo==='parcela'){
+        const p=parcDe(info.id); if(!p) return;
+        titulo=p.desc; valor=num(p.valor); sub=linhaParcela(p,info.mes,info.ano);
+        if(pago!==null) acoes+=btn('pagar',pago?`↩︎ Desmarcar pago${quando}`:`✓ Pagar${quando}`,pago?'':'ok');
+        acoes+=btn('editar','✏️ Editar parcela');
+        if(!info.mes) acoes+=btn('agenda','📅 Ver na agenda');
+        acoes+=btn('apagar','🗑️ Excluir compra','perigo');
+      } else if(info.tipo==='fixo'){
+        const f=fixoDe(info.id); if(!f) return;
+        titulo=f.nome; valor=num(f.valor);
+        const ct=f.cartaoId&&cartaoDe(f.cartaoId);
+        sub=[f.diaVenc?`todo dia ${f.diaVenc}`:'',ct?`cartão ${esc(ct.nome)}`:(f.tipo==='cartao'?'cartão':'PIX/débito'),f.cat?esc(f.cat):''].filter(Boolean).join(' · ');
+        if(pago!==null) acoes+=btn('pagar',pago?`↩︎ Desmarcar pago${quando}`:`✓ Pagar${quando}`,pago?'':'ok');
+        if(!info.mes&&f.diaVenc) acoes+=btn('agenda','📅 Ver na agenda');
+        acoes+=btn('fixos','📌 Abrir em Fixos');
+        acoes+=btn('apagar','🗑️ Excluir fixo','perigo');
+      } else if(info.tipo==='fatura'){
+        const ct=info.id&&cartaoDe(info.id);
+        titulo=ct?`Fatura ${ct.nome}`:'Fatura do cartão';
+        let fi=null; try{ if(ct&&info.mes) fi=faturaInfo(ct,info.mes,info.ano); }catch(e){}
+        valor=fi?num(fi.falta):0;
+        const qtd=ct&&info.mes?(S.parcelas||[]).filter(p=>p.cartaoId===ct.id&&(()=>{try{return _parcAtivaMes(p,info.mes,info.ano);}catch(e){return false;}})()).length:0;
+        sub=fi?(fi.quitada?'paga':`falta pagar${qtd?` · inclui ${qtd} parcela${qtd>1?'s':''} do cartão`:''}`):'';
+        if(fi&&!fi.quitada) acoes+=btn('pagarfat','✓ Pagar fatura','ok');
+        acoes+=btn('cartoes','💳 Ver cartões');
+      } else if(info.tipo==='emprestimo'){
+        const e=(S.emprestimos||[]).find(x=>x.id===info.id);
+        titulo=e?e.pessoa:'Empréstimo'; valor=e?num(e.valor):0;
+        sub=e?(e.tipo==='emprestei'?'você emprestou':'você pegou emprestado'):'';
+        acoes+=btn('emp','🤝 Abrir empréstimos');
+      } else return;
+
+      folha(`<div class="ft8-h"><div><b>${esc(titulo)}</b><span>${sub}</span></div><div class="ft8-v ft-val">${fmtM(valor)}</div></div>
+        <div class="ft8-ops">${acoes}</div>
+        <button type="button" class="ft8-op ft8-fechar" data-a="fechar">Fechar</button>`,
+      (bk,fechar)=>{
+        bk.addEventListener('click',async e=>{
+          const b=e.target.closest('[data-a]'); if(!b) return;
+          const a=b.dataset.a;
+          if(a==='fechar'){ fechar(); return; }
+          if(a==='pagar'){
+            fechar();
+            if(info.tipo==='parcela') togglePagaCalendario(info.id,info.mes,info.ano);
+            else if(info.cartao) toggleFaturaCartao(info.id,info.mes,info.ano);
+            else toggleFixoPagoCal(info.id,info.mes,info.ano);
+            return;
+          }
+          if(a==='editar'){ fechar(); openEditParcela(info.id); return; }
+          if(a==='apagar'){
+            fechar();
+            if(info.tipo==='parcela') await apagarParcela(info.id); else await apagarFixo(info.id);
+            return;
+          }
+          if(a==='agenda'){
+            fechar(); try{ ftBuscaFechar(); }catch(e){}
+            if(info.tipo==='parcela'){ const p=parcDe(info.id); const [m,y]=proxMesParcela(p);
+              const ct=p.cartaoId&&cartaoDe(p.cartaoId);
+              const dia=(ct&&ct.venc)?ct.venc:(p.diaVenc||1);
+              ftIrAgenda(diaVencNoMes(dia,y,m-1),m,y); }
+            else { const f=fixoDe(info.id); const h=new Date(); ftIrAgenda(diaVencNoMes(f.diaVenc,h.getFullYear(),h.getMonth()),h.getMonth()+1,h.getFullYear()); }
+            return;
+          }
+          if(a==='fixos'){ fechar(); try{ ftBuscaFechar(); }catch(e){} ftAbrirAba('fixos'); return; }
+          if(a==='cartoes'){ fechar(); ftAbrirAba('cartoes'); return; }
+          if(a==='emp'){ fechar(); ftAbrirAba('emprestimos'); return; }
+          if(a==='pagarfat'){ fechar(); abrirPagamentoFatura(info.id,info.mes,info.ano); return; }
+        });
+      });
+    }catch(e){ console.error('FT8 menu',e); }
+  };
+  // editar parcela pela agenda: depois de salvar, a agenda também se atualiza
+  envolver('saveEditParcela',null,()=>{ try{ renderAgenda(); }catch(e){} });
+
+  // descobre qual conta é cada linha do detalhe do dia (pelos botões que ela já tem)
+  function infoItem(it,mes,ano){
+    for(const b of it.querySelectorAll('button[onclick]')){
+      const s=b.getAttribute('onclick')||''; let m;
+      if((m=s.match(/togglePagaCalendario\('([^']+)',(\d+),(\d+)\)/))) return {tipo:'parcela',id:m[1],mes:+m[2],ano:+m[3]};
+      if((m=s.match(/toggleFixoPagoCal\('([^']+)',(\d+),(\d+)\)/))) return {tipo:'fixo',id:m[1],mes:+m[2],ano:+m[3],cartao:false};
+      if((m=s.match(/toggleFaturaCartao\('([^']+)',(\d+),(\d+)\)/))) return {tipo:'fixo',id:m[1],mes:+m[2],ano:+m[3],cartao:true};
+      if((m=s.match(/abrirPagamentoFatura\('([^']+)',(\d+),(\d+)\)/))) return {tipo:'fatura',id:m[1],mes:+m[2],ano:+m[3]};
+      if((m=s.match(/(?:empPagFromCal|empAdiarFromCal|setEmpAba)\('([^']+)'\)/))) return {tipo:'emprestimo',id:m[1]};
+    }
+    const nome=(it.querySelector('.cal-conta-name')||{}).textContent||'';
+    const mt=nome.match(/^Fatura (.+)$/);
+    if(mt){ const ct=(S.cartoes||[]).find(c=>c.nome===mt[1].trim()); return {tipo:'fatura',id:ct?ct.id:null,mes,ano}; }
+    return null;
+  }
+
+  // ════ detalhe do dia: menu ao tocar, parcelas por pasta, pagas recolhidas ════
+  const abertas=(()=>{ try{ return new Set(JSON.parse(lsGet('ft8_grupos_abertos','[]'))); }catch(e){ return new Set(); } })();
+  const guardarAbertas=()=>lsSet('ft8_grupos_abertos',JSON.stringify([...abertas]));
+  function grupo(chave,titulo,sub,itens,antesDe){
+    const g=document.createElement('div'); g.className='ft8-g'+(abertas.has(chave)?' aberto':'');
+    const h=document.createElement('button'); h.type='button'; h.className='ft8-gh';
+    h.setAttribute('aria-expanded',abertas.has(chave)?'true':'false');
+    h.innerHTML=`<span class="ft8-gt"><b>${titulo}</b><small>${sub}</small></span><span class="ft8-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>`;
+    const corpo=document.createElement('div'); corpo.className='ft8-gc';
+    antesDe.parentNode.insertBefore(g,antesDe);
+    g.appendChild(h); g.appendChild(corpo);
+    itens.forEach(i=>corpo.appendChild(i));
+    h.onclick=()=>{
+      const on=!g.classList.contains('aberto'); g.classList.toggle('aberto',on); h.setAttribute('aria-expanded',on?'true':'false');
+      if(on) abertas.add(chave); else abertas.delete(chave); guardarAbertas();
+    };
+    return g;
+  }
+  envolver('renderCalDetail',null,(dia,mes,ano)=>{
+    const det=$('cal-day-detail'); const box=det&&det.firstElementChild; if(!box) return;
+    const itens=[...box.querySelectorAll(':scope > .cal-conta-item')]; if(!itens.length) return;
+    const sep=[...box.children].find(el=>el.tagName==='DIV'&&!el.classList.contains('cal-conta-item')&&el.textContent.trim()==='✅ Pagos');
+    const ehPago=it=>!!(sep&&(sep.compareDocumentPosition(it)&Node.DOCUMENT_POSITION_FOLLOWING));
+    // menu ao tocar na conta (fora dos botões)
+    itens.forEach(it=>{
+      const info=infoItem(it,mes,ano); if(!info) return;
+      it.classList.add('ft8-toca'); it._ft8=info;
+      const nm=it.querySelector('.cal-conta-sub');
+      if(nm&&!nm.querySelector('.ft8-mais')) nm.insertAdjacentHTML('beforeend','<span class="ft8-mais"> · opções ›</span>');
+    });
+    // parcelas pendentes da mesma pasta viram um bloco (2 ou mais)
+    const porPasta={};
+    itens.filter(it=>!ehPago(it)&&it._ft8&&it._ft8.tipo==='parcela').forEach(it=>{
+      const p=parcDe(it._ft8.id); const k=p&&p.pastaId&&pastaNome(p.pastaId)?p.pastaId:null; if(!k) return;
+      (porPasta[k]=porPasta[k]||[]).push(it);
+    });
+    Object.keys(porPasta).forEach(k=>{
+      const lista=porPasta[k]; if(lista.length<2) return;
+      const tot=lista.reduce((s,it)=>s+num((parcDe(it._ft8.id)||{}).valor),0);
+      grupo('pasta:'+k,`📁 ${esc(pastaNome(k))}`,`${lista.length} contas · ${fmtM(tot)}`,lista,lista[0]);
+    });
+    // pagas: recolhidas num bloco no fim
+    if(sep){
+      const pagos=itens.filter(ehPago);
+      if(pagos.length){
+        const fim=document.createElement('div');
+        const lb=box.querySelector(':scope > .ft-lb-sec'); if(lb) box.insertBefore(fim,lb); else box.appendChild(fim);
+        let tot=0; try{ (contasDoDia(dia,mes,ano)||[]).forEach(c=>{ if(c.pago&&c.tipo!=='fatura-cartao'&&c.tipo!=='emprestimo') tot+=num(c.valor); }); }catch(e){}
+        grupo('pagas',`✅ ${pagos.length} paga${pagos.length>1?'s':''}`,fmtM(tot),pagos,fim);
+        fim.remove();
+      }
+      sep.remove();
+    }
+  });
+  // toque na linha → menu (delegação: funciona mesmo depois de redesenhar)
+  (function(){
+    const det=$('cal-day-detail'); if(!det) return;
+    det.addEventListener('click',e=>{
+      if(e.target.closest('button')) return;
+      const it=e.target.closest('.cal-conta-item.ft8-toca'); if(!it||!it._ft8) return;
+      if(it.classList.contains('ft-sw-on')) return; // estava arrastando pra pagar
+      ftContaMenu(it._ft8);
+    });
+  })();
+
+  // ════ 2. aviso de conta parecida ao cadastrar ════
+  const PARADAS=new Set(['de','da','do','das','dos','e','a','o','as','os','para','pra','com','em','no','na']);
+  const palavras=s=>new Set(norm(s).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w&&!PARADAS.has(w)));
+  function parecido(n1,v1,n2,v2){
+    const a=palavras(n1), b=palavras(n2); if(!a.size||!b.size) return false;
+    let com=0; a.forEach(w=>{ if(b.has(w)) com++; });
+    const jac=com/(a.size+b.size-com);
+    const pertoValor=v1>0&&v2>0&&Math.abs(v1-v2)/Math.max(v1,v2)<=0.1;
+    if(jac===1) return true;                 // mesmas palavras ("Confete da formatura" = "Confete Formatura")
+    if(jac>=0.5&&pertoValor) return true;    // nome bem parecido e valor quase igual
+    return false;
+  }
+  function parcelaAtiva(p){
+    if(!p.dataIni||!p.total) return true;
+    try{ const h=new Date(); const fim=fimParc(p.dataIni,parseInt(p.total)); return fim>=`${h.getFullYear()}-${String(h.getMonth()+1).padStart(2,'0')}-01`; }catch(e){ return true; }
+  }
+  function avisoRepetida(orig,ler,candidatos,descrever){
+    return async function(){
+      const args=arguments;
+      try{
+        const [nome,valor]=ler(args);
+        if(nome&&valor){
+          const iguais=candidatos().filter(x=>parecido(nome,valor,x.nome,x.valor));
+          if(iguais.length){
+            const ok=await ftConfirm(`Já existe uma parecida\n"${nome}" (${fmtM(valor)}) parece com:\n${iguais.slice(0,4).map(x=>'• '+descrever(x)).join('\n')}\n\nCadastrar mesmo assim?`);
+            if(!ok) return;
+          }
+        }
+      }catch(e){ console.error('FT8 aviso repetida',e); }
+      return orig.apply(this,args);
+    };
+  }
+  (function(){
+    const oP=window.addParcela;
+    if(typeof oP==='function'&&!oP._ft8){
+      const n=avisoRepetida(oP,
+        a=>[String(a[0]||($('p-desc')||{}).value||'').trim(), num(a[1]||parseFloat(($('p-val')||{}).value))],
+        ()=>(S.parcelas||[]).filter(parcelaAtiva).map(p=>({nome:p.desc,valor:num(p.valor),p})),
+        x=>`${x.nome} — ${fmtM(x.valor)} (${x.p.total||'?'}×${x.p.diaVenc?', dia '+x.p.diaVenc:''})`);
+      n._ft8=true; window.addParcela=n;
+    }
+    const oF=window.addFixo;
+    if(typeof oF==='function'&&!oF._ft8){
+      const n=avisoRepetida(oF,
+        a=>[String(a[0]||($('f-nome')||{}).value||'').trim(), num(a[1]||parseFloat(($('f-valor')||{}).value))],
+        ()=>(S.fixos||[]).map(f=>({nome:f.nome,valor:num(f.valor),f})),
+        x=>`${x.nome} — ${fmtM(x.valor)}${x.f.diaVenc?' (dia '+x.f.diaVenc+')':''}`);
+      n._ft8=true; window.addFixo=n;
+    }
+  })();
+
+  // ════ 4. busca: tocar no resultado abre o menu da conta ════
+  function itemBusca(nome,sub,valor,acao){
+    return `<button type="button" class="ft-up" onclick="${acao}"><div class="ft-up-tx"><b>${esc(nome)}</b><span>${sub}</span></div><div class="ft-up-v ft-val">${fmtM(num(valor))}</div></button>`;
+  }
+  function buscar8(){
+    const r=$('ft-busca-r'), qi=$('ft-busca-q'); if(!r||!qi) return;
+    const q=norm(qi.value).trim();
+    if(q.length<2){ r.innerHTML='<div class="ft-busca-vazio">Digite pelo menos 2 letras.</div>'; return; }
+    const tem=s=>norm(s).includes(q);
+    const grupos=[];
+    const fx=(S.fixos||[]).filter(f=>tem(f.nome)||tem(f.cat));
+    if(fx.length) grupos.push(['Fixos',fx.map(f=>itemBusca(f.nome,(f.diaVenc?`todo dia ${f.diaVenc} · `:'')+(f.cartaoId||f.tipo==='cartao'?'cartão':'PIX'),f.valor,`ftContaMenu({tipo:'fixo',id:'${f.id}'})`))]);
+    const pc=(S.parcelas||[]).filter(p=>tem(p.desc));
+    if(pc.length) grupos.push(['Parcelas',pc.map(p=>itemBusca(p.desc,`${p.atual||'?'}/${p.total||'?'}${p.diaVenc?` · dia ${p.diaVenc}`:''}${parcelaAtiva(p)?'':' · terminou'}`,p.valor,`ftContaMenu({tipo:'parcela',id:'${p.id}'})`))]);
+    const gs=[]; ((S.semanaAtual&&S.semanaAtual.gastos)||[]).forEach(g=>gs.push(g)); (S.semanasHist||[]).forEach(s=>(s.gastos||[]).forEach(g=>gs.push(g)));
+    const gf=gs.filter(g=>g&&(tem(g.desc)||tem(g.cat))).sort((a,b)=>String(b.data).localeCompare(String(a.data))).slice(0,15);
+    if(gf.length) grupos.push(['Gastos',gf.map(g=>itemBusca(g.desc,`${fmtDate(g.data)}${g.cat?' · '+esc(g.cat):''}`,g.valor,`ftBuscaIr('semana')`))]);
+    const em=(S.emprestimos||[]).filter(e=>tem(e.pessoa));
+    if(em.length) grupos.push(['Empréstimos',em.map(e=>itemBusca(e.pessoa,e.tipo==='emprestei'?'você emprestou':'você pegou',e.valor,`ftBuscaIr('emprestimos')`))]);
+    const ct=(S.cartoes||[]).filter(c=>tem(c.nome));
+    if(ct.length) grupos.push(['Cartões',ct.map(c=>itemBusca(c.nome,`vence dia ${c.venc}`,c.limite,`ftBuscaIr('cartoes')`))]);
+    r.innerHTML=grupos.length?grupos.map(([t,l])=>`<div class="ft-busca-g">${t}</div>${l.join('')}`).join(''):'<div class="ft-busca-vazio">Nada encontrado.</div>';
+  }
+  envolver('ftBuscaAbrir',null,()=>{
+    const q=$('ft-busca-q'); if(!q) return;
+    if(!q._ft8){ q._ft8=true; q.addEventListener('input',buscar8); } // roda depois da busca antiga e a substitui
+    buscar8();
+  });
+
+  // ════ 7. abrir mais rápido: mostra a última cópia deste aparelho enquanto a nuvem carrega ════
+  // Enquanto mostra a cópia, a tela fica só para ver (nada é salvo); quando a nuvem chega, troca tudo.
+  const CK='ft8_copia_v1';
+  const inicial=clone(S);       // o que o app teria sem a cópia (fica igual ao comportamento antigo)
+  let modoCopia=false, gravT=null, avisoT=null;
+  function gravarCopia(){
+    clearTimeout(gravT);
+    gravT=setTimeout(()=>{
+      try{ if(modoCopia||!_uid||!S||!S.ultimaAt) return;
+        lsSet(CK,JSON.stringify({uid:_uid,perfil:_perfilAtual,em:Date.now(),S})); }catch(e){}
+    },800);
+  }
+  function capa(){
+    let c=$('ft8-capa'); if(c) return c;
+    c=document.createElement('div'); c.id='ft8-capa'; c.setAttribute('role','status');
+    c.innerHTML='<span class="ft8-pilula"><i></i><span id="ft8-capa-t">Atualizando seus dados…</span></span>';
+    c.addEventListener('click',()=>{ const t=$('ft8-capa-t'); if(t&&t.dataset.lento==='1') location.reload(); else if(t){ t.textContent='Só um instante, atualizando…'; } });
+    document.body.appendChild(c); return c;
+  }
+  function sairCopia(){
+    if(!modoCopia) return;
+    modoCopia=false; clearTimeout(avisoT);
+    document.body.classList.remove('ft8-copia');
+    const c=$('ft8-capa'); if(c) c.remove();
+  }
+  try{
+    const raw=lsGet(CK,''); const c=raw?JSON.parse(raw):null;
+    if(c&&c.S&&c.uid&&c.S.ultimaAt&&typeof _uid!=='undefined'&&!_uid&&(Date.now()-num(c.em))<60*86400000){
+      S=Object.assign(clone(inicial),clone(c.S)); migrate();
+      modoCopia=true;
+      document.body.classList.add('ft8-copia'); capa();
+      const ls=$('ls'); if(ls) ls.style.display='none';
+      const main=document.querySelector('.main'), hdr=document.querySelector('.hdr');
+      if(main) main.classList.add('app-reveal'); if(hdr) hdr.classList.add('app-reveal');
+      try{ updAll(); }catch(e){ throw e; }
+      const hero=$('ft-hero'); if(hero) hero.classList.remove('ft-carregando');
+      avisoT=setTimeout(()=>{ const t=$('ft8-capa-t'); if(t){ t.textContent='Sem conexão? Toque para tentar de novo'; t.dataset.lento='1'; } },12000);
+    }
+  }catch(e){
+    console.error('FT8 cópia',e);
+    S=clone(inicial); try{ migrate(); }catch(e2){}
+    modoCopia=false; document.body.classList.remove('ft8-copia');
+    const c=$('ft8-capa'); if(c) c.remove();
+    const ls=$('ls'); if(ls) ls.style.display='';
+  }
+  // nada é salvo enquanto a cópia está na tela
+  (function(){
+    const o=window.save; if(typeof o!=='function'||o._ft8) return;
+    const n=function(){ if(modoCopia){ try{ showToast('Só um instante, atualizando…'); }catch(e){} return; } const r=o.apply(this,arguments); gravarCopia(); return r; };
+    n._ft8=true; window.save=n;
+  })();
+  // a nuvem sempre parte do mesmo ponto de antes (sem a cópia)
+  envolver('loadFB',()=>{ if(modoCopia){ S=clone(inicial); } },null);
+  envolver('setupUI',null,()=>{ sairCopia(); gravarCopia(); });
+  envolver('updAll',null,()=>{ if(!modoCopia) gravarCopia(); });
+  document.addEventListener('fb-ready',()=>{
+    try{ window._fb.onAuth(u=>{
+      if(u) return;
+      lsDel(CK);
+      if(modoCopia){ sairCopia(); S=clone(inicial); try{ migrate(); }catch(e){} }
+    }); }catch(e){ console.error('FT8 auth',e); }
+  });
 })();
 </script>
 
