@@ -1507,14 +1507,14 @@ html.ft-aj-on,html.ft-aj-on body{overflow:hidden}
 .ft-aj-rt b{font-size:14.5px;font-weight:600}
 .ft-aj-rt span{font-size:12px;color:var(--muted);line-height:1.35}
 .ft-aj-rd{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.ft-sw{position:relative;display:inline-block;width:51px;height:31px;flex-shrink:0;cursor:pointer}
-.ft-sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
-.ft-sw i{position:absolute;inset:0;border-radius:31px;background:var(--border);transition:background .2s}
-.ft-sw i::after{content:'';position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .2s}
-.ft-sw input:checked+i{background:var(--g1)}
-.ft-sw input:checked+i::after{transform:translateX(20px)}
-.ft-sw input:disabled+i{opacity:.45}
-.ft-sw input:focus-visible+i{outline:2px solid var(--yel);outline-offset:2px}
+.ft-tg{position:relative;display:inline-block;width:51px;height:31px;flex-shrink:0;cursor:pointer}
+.ft-tg input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.ft-tg i{position:absolute;inset:0;border-radius:31px;background:var(--border);transition:background .2s}
+.ft-tg i::after{content:'';position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .2s}
+.ft-tg input:checked+i{background:var(--g1)}
+.ft-tg input:checked+i::after{transform:translateX(20px)}
+.ft-tg input:disabled+i{opacity:.45}
+.ft-tg input:focus-visible+i{outline:2px solid var(--yel);outline-offset:2px}
 .ft-aj-time,.ft-aj-sel,.ft-aj-money input{font:600 14px var(--font);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:6px 8px;min-height:34px}
 .ft-aj-time{width:auto}
 .ft-aj-time:disabled,.ft-aj-sel:disabled,.ft-aj-money input:disabled{opacity:.45}
@@ -1654,6 +1654,25 @@ html[data-tema="escuro"] .ft-ex-dica{background:rgba(25,195,125,.10)}
 .ft12-pagar{padding-left:16px}
 .ft12-pagar.ok{background:var(--pur);color:#fff}
 .ft12-acoes .ed{background:var(--pur)}
+
+/* ═══ FT2 Lote 13: deslizar mais suave (mola, revelação gradual, conta "levanta") ═══ */
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+/* soltar: volta/abre com mola leve, mais devagar */
+#cal-day-detail .cal-conta-item:not(.ft9-arrastando):not(.ft-arrastando){transition:transform .52s cubic-bezier(.2,1.18,.32,1),box-shadow .3s ease,scale .3s ease!important}
+#cal-day-detail .cal-conta-item.ft-arrastando,#cal-day-detail .cal-conta-item.ft9-arrastando{transition:box-shadow .2s ease,scale .2s ease!important;
+  box-shadow:0 14px 30px -14px rgba(0,0,0,.35),0 2px 6px -2px rgba(0,0,0,.12);scale:.985}
+html[data-tema="escuro"] #cal-day-detail .cal-conta-item.ft-arrastando,html[data-tema="escuro"] #cal-day-detail .cal-conta-item.ft9-arrastando{box-shadow:0 14px 30px -12px rgba(0,0,0,.8)}
+/* fundo do pagar: cor e ícone acompanham o dedo */
+.ft-sw-fundo{transition:background .35s ease,color .35s ease,--p .45s ease!important}
+.ft-sw-fundo span{opacity:calc(.25 + .75*var(--p))!important;transform:translateX(calc(-14px + 14px*var(--p))) scale(calc(.82 + .22*var(--p)))!important;transition:none!important;display:inline-block}
+.ft-sw-fundo.ok span{transform:translateX(0) scale(1.06)!important}
+/* botões da esquerda (Editar/Excluir, Cartão/Excluir): crescem e aparecem com o arraste */
+.ft9-acoes{transition:--p .45s ease}
+.ft9-acoes button{opacity:calc(.15 + .85*var(--p));transition:none}
+.ft9-acoes button>*,.ft9-acoes button{transform-origin:center}
+.ft9-acoes button span{display:block}
+.ft9-acoes button{transform:scale(calc(.72 + .28*var(--p)))}
+@media(prefers-reduced-motion:reduce){#cal-day-detail .cal-conta-item{transition:transform .2s ease!important;scale:none!important}}
 
 </style>
 </head>
@@ -9259,7 +9278,7 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
     return '';
   }
   const linha=(rot,dir,sub)=>`<div class="ft-aj-row"><div class="ft-aj-rt"><b>${rot}</b>${sub?`<span>${sub}</span>`:''}</div><div class="ft-aj-rd">${dir}</div></div>`;
-  const chave=(k,on,dis)=>`<label class="ft-sw"><input type="checkbox" data-k="${k}" ${on?'checked':''} ${dis?'disabled':''}><i></i></label>`;
+  const chave=(k,on,dis)=>`<label class="ft-tg"><input type="checkbox" data-k="${k}" ${on?'checked':''} ${dis?'disabled':''}><i></i></label>`;
   const hora=(k,v,dis)=>`<input type="time" class="ft-aj-time" data-k="${k}" value="${esc(v)}" ${dis?'disabled':''}>`;
   const grupo=(t,html,rodape)=>`<div class="ft-aj-g">${t?`<div class="ft-aj-gt">${t}</div>`:''}<div class="ft-aj-card">${html}</div>${rodape?`<div class="ft-aj-gf">${rodape}</div>`:''}</div>`;
   const botao=(acao,txt,cls)=>`<button type="button" class="ft-aj-btn ${cls||''}" data-a="${acao}">${txt}</button>`;
@@ -9308,7 +9327,7 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
   function pgAparencia(){
     const t=(window.ftGetTema&&ftGetTema())||'auto', hide=document.documentElement.classList.contains('ft-hide');
     return grupo('Tema',`<div class="ft-aj-seg">${[['auto','🌗','Automático'],['claro','☀️','Claro'],['escuro','🌙','Escuro']].map(([k,e,n])=>`<button type="button" data-a="tema:${k}" class="${t===k?'on':''}"><span>${e}</span>${n}</button>`).join('')}</div>`,'"Automático" segue o modo claro/escuro do aparelho.')+
-      grupo('Privacidade',linha('Esconder valores',`<label class="ft-sw"><input type="checkbox" data-a="hide" ${hide?'checked':''}><i></i></label>`,'borra os números na tela; também pelo ícone do olho'));
+      grupo('Privacidade',linha('Esconder valores',`<label class="ft-tg"><input type="checkbox" data-a="hide" ${hide?'checked':''}><i></i></label>`,'borra os números na tela; também pelo ícone do olho'));
   }
   function pgInstalar(){
     if(NO_APP) return `<div class="ft-aj-hero ok">${svg(I.instalar,'ft-aj-hero-ic')}<div><b>Você já está no app do FinTrack</b><span>Este é o app instalado pelo Xcode. Os avisos e o Calendário já funcionam por aqui.</span></div></div>`;
@@ -9787,6 +9806,36 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
   },true);
   const marcar=()=>det.querySelectorAll('.cal-conta-item').forEach(x=>{ if(dados(x)) x.classList.add('ft12-fat'); });
   new MutationObserver(()=>{ marcar(); if(aberto&&!document.body.contains(aberto)) aberto=null; }).observe(det,{childList:true,subtree:true}); marcar();
+})();
+</script>
+
+<script>
+// ═════════ FT2 — Lote 13: deslizar mais suave ═════════
+// Não muda o que cada gesto faz (pagar, editar, excluir): só mede quanto a conta andou e passa isso
+// para o fundo/botões (--p de 0 a 1), para eles aparecerem aos poucos em vez de "ligar e desligar".
+(function(){
+  'use strict';
+  const det=document.getElementById('cal-day-detail'); if(!det) return;
+  let pedido=0;
+  const dxDe=el=>{ const m=/translate3d\((-?[\d.]+)px/.exec(el.style.transform||''); return m?parseFloat(m[1]):0; };
+  function camadaDe(el){ const a=el.previousElementSibling; return a&&(a.classList.contains('ft-sw-fundo')||a.classList.contains('ft9-acoes'))?a:null; }
+  function atualizar(){
+    pedido=0;
+    det.querySelectorAll('.cal-conta-item').forEach(el=>{
+      const c=camadaDe(el); if(!c) return;
+      const dx=dxDe(el), arrastando=el.classList.contains('ft-arrastando')||el.classList.contains('ft9-arrastando');
+      let p;
+      if(c.classList.contains('ft-sw-fundo')) p=Math.max(0,Math.min(1,dx/90));
+      else p=arrastando?Math.max(0,Math.min(1,-dx/144)):(el.classList.contains('ft9-aberto')?1:0);
+      // durante o arraste segue o dedo na hora; ao soltar, a transição de --p deixa suave
+      c.style.transition=arrastando?'none':'';
+      c.style.setProperty('--p',p.toFixed(3));
+    });
+  }
+  const agendar=()=>{ if(!pedido) pedido=requestAnimationFrame(atualizar); };
+  det.addEventListener('touchmove',agendar,{passive:true});
+  ['touchend','touchcancel'].forEach(t=>det.addEventListener(t,()=>{ setTimeout(atualizar,0); setTimeout(atualizar,60); },{passive:true}));
+  new MutationObserver(agendar).observe(det,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
 
