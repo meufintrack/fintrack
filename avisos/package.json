@@ -1,0 +1,2 @@
+{ "name": "fintrack-avisos", "private": true, "type": "module",
+  "dependencies": { "firebase-admin": "13.10.0", "web-push": "3.6.7" } }
