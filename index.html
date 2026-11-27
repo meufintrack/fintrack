@@ -1649,17 +1649,11 @@ html.ft-tour-on,html.ft-tour-on body{overflow:hidden}
 html[data-tema="escuro"] .ft-ex-dica{background:rgba(25,195,125,.10)}
 .ft-ex-mini{font-size:11px;color:var(--muted);margin-top:4px;text-align:center}
 
-/* ═══ FT2 Lote 12: deslizar a fatura ═══ */
-.cal-conta-item.ft12-fat{position:relative;z-index:1;background:var(--card)}
-.cal-conta-item.ft12-on{border-radius:14px;transition:none!important}
-.cal-conta-item.ft12-solto{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.ft12-fundo{position:absolute;z-index:0;border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:800;font-size:13px;background:var(--purp);color:var(--pur)}
-.ft12-fundo span{opacity:0;transition:opacity .15s,transform .15s}
-.ft12-fundo.dir .e,.ft12-fundo.esq .d{opacity:.6}
-.ft12-fundo.ok.dir{background:var(--pur);color:#fff}
-.ft12-fundo.ok.esq{background:var(--blue);color:#fff}
-.ft12-fundo.ok span{transform:scale(1.06)}
-.ft12-fundo.ok.dir .e,.ft12-fundo.ok.esq .d{opacity:1}
+/* ═══ FT2 Lote 12: deslizar a fatura (mesmo visual do pagar do Lote 3 e das ações do Lote 9) ═══ */
+.cal-conta-item.ft12-fat{position:relative;z-index:1;background:var(--card);border-radius:14px}
+.ft12-pagar{padding-left:16px}
+.ft12-pagar.ok{background:var(--pur);color:#fff}
+.ft12-acoes .ed{background:var(--pur)}
 
 </style>
 </head>
@@ -9667,53 +9661,132 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
 </script>
 
 <script>
-// ═════════ FT2 — Lote 12: deslizar a FATURA na agenda ═════════
-// Direita → abre o pagamento da fatura (o mesmo do botão "Pagar", com o valor que falta já preenchido).
-// Esquerda → abre a aba Cartões. Não paga nada sozinho: quem confirma é a janela de pagamento.
+// ═════════ FT2 — Lote 12: deslizar a FATURA na agenda, igual às outras contas ═════════
+// Direita → fundo verde "Pagar fatura"; ao soltar depois do ponto, abre o pagamento (nada é pago sem confirmar).
+// Esquerda → abre e fica parada mostrando [Cartão] [Excluir] (mesmo visual do Lote 9).
+// Excluir é seguro: só apaga o valor registrado do mês, nunca mexe em pagamento, compra ou parcela.
 (function(){
   'use strict';
   const det=document.getElementById('cal-day-detail'); if(!det) return;
-  const LIMITE=80, MAX=140;
-  const botaoFatura=it=>[...it.querySelectorAll('.pago-btn')].find(b=>/abrirPagamentoFatura/.test(b.getAttribute('onclick')||''));
+  const LIMITE=90, MAX=150, ABRE=144, MIN=56;
   const vibrar=t=>{ try{ window.webkit.messageHandlers.ftHaptic.postMessage(t); }catch(e){} };
-  let it=null,f=null,x0=0,y0=0,dx=0,horiz=null,passou=false;
-  function fundo(el){
-    const d=document.createElement('div'); d.className='ft12-fundo';
-    d.innerHTML='<span class="e">💳 Pagar fatura</span><span class="d">Ver cartão ›</span>';
-    Object.assign(d.style,{top:el.offsetTop+'px',left:el.offsetLeft+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
-    if(getComputedStyle(el.parentNode).position==='static') el.parentNode.style.position='relative';
-    el.parentNode.insertBefore(d,el); return d;
+  const toast=t=>{ try{ showToast(t); }catch(e){} };
+  function dados(el){
+    const b=[...el.querySelectorAll('.pago-btn')].find(x=>/abrirPagamentoFatura/.test(x.getAttribute('onclick')||''));
+    if(!b) return null;
+    const m=(b.getAttribute('onclick')||'').match(/abrirPagamentoFatura\('([^']+)',\s*(\d+),\s*(\d+)\)/);
+    return m?{botao:b,cartaoId:m[1],mes:+m[2],ano:+m[3]}:{botao:b};
   }
+  function prepararPai(el){ const p=el.parentNode; if(getComputedStyle(p).position==='static') p.style.position='relative'; return p; }
+  function camada(el,cls,html){
+    const p=prepararPai(el); // primeiro o pai vira referência, depois mede (senão a camada vai pro lugar errado)
+    const d=document.createElement('div'); d.className=cls; d.innerHTML=html;
+    Object.assign(d.style,{top:el.offsetTop+'px',left:el.offsetLeft+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
+    p.insertBefore(d,el); return d;
+  }
+
+  // ════ ações da esquerda ════
+  let aberto=null;
+  function fechar(el,rapido){
+    const alvo=el||aberto; if(!alvo) return;
+    alvo.classList.remove('ft9-aberto','ft9-arrastando'); alvo.style.transform='';
+    const a=alvo._ft12; alvo._ft12=null; if(a) setTimeout(()=>a.remove(),rapido?0:240);
+    if(aberto===alvo) aberto=null;
+  }
+  function abrirCartao(){
+    try{ if(typeof ftAbrirAba==='function') ftAbrirAba('cartoes'); else { const b=document.querySelector('[data-tab="cartoes"]'); if(b) b.click(); } }catch(e){}
+  }
+  async function excluir(info){
+    const c=(S.cartoes||[]).find(x=>x.id===info.cartaoId); if(!c) return;
+    const nomeMes=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][info.mes-1]||('mês '+info.mes);
+    const fi=faturaInfo(c,info.mes,info.ano), reg=_faturaRegistro(c,info.mes,info.ano);
+    if(fi.pago>0){
+      if(await ftConfirm(`Essa fatura já tem pagamento\nJá foram pagos ${fmtM(fi.pago)} da fatura ${c.nome} de ${nomeMes}. Para excluir, primeiro zere os pagamentos no cartão (assim o saldo volta certinho).\n\nAbrir o cartão agora?`)) abrirCartao();
+      return;
+    }
+    const manual=reg?(Number(reg.valor)||0):0;
+    if(manual>0||reg){
+      const resto=fi.gastos+(_faturaFechada(reg)?_parcelasCartaoMes(c.id,info.mes,info.ano):fi.parcelas);
+      const ok=await ftConfirm(`Excluir o valor registrado da fatura?\nApaga o valor de ${fmtM(manual)} que você registrou para a fatura ${c.nome} de ${nomeMes}.`+(resto>0?`\n\nAs compras e parcelas do cartão continuam (${fmtM(resto)}), então a fatura ainda aparece com esse valor.`:''));
+      if(!ok) return;
+      const copia=JSON.parse(JSON.stringify(reg));
+      c.faturas=(c.faturas||[]).filter(f=>f!==reg);
+      save(); atualizar();
+      const desfazer=()=>{ const cc=(S.cartoes||[]).find(x=>x.id===info.cartaoId); if(!cc) return;
+        if(_faturaRegistro(cc,info.mes,info.ano)) return; (cc.faturas=cc.faturas||[]).push(copia); save(); atualizar(); };
+      if(typeof ftUndoToast==='function') ftUndoToast('🗑️ Valor da fatura apagado',desfazer); else toast('🗑️ Valor da fatura apagado');
+      return;
+    }
+    if(await ftConfirm(`Essa fatura vem das compras do cartão\nOs ${fmtM(fi.total)} da fatura ${c.nome} de ${nomeMes} são compras e parcelas lançadas no cartão. Para ela sumir, apague essas compras ou parcelas lá no cartão.\n\nAbrir o cartão agora?`)) abrirCartao();
+  }
+  function atualizar(){ try{ renderAgenda(); }catch(e){} try{ renderCartoes(); }catch(e){} try{ updKPIs(); }catch(e){} try{ if(typeof ftRenderProx==='function') ftRenderProx(); }catch(e){} }
+  function acoes(el,info){
+    if(el._ft12) return el._ft12;
+    const p=prepararPai(el);
+    const a=document.createElement('div'); a.className='ft9-acoes ft12-acoes';
+    a.style.top=el.offsetTop+'px'; a.style.height=el.offsetHeight+'px';
+    a.innerHTML='<button type="button" class="ed" data-ft12="cartao">💳<span>Cartão</span></button><button type="button" class="ex" data-ft12="excluir">🗑️<span>Excluir</span></button>';
+    a.addEventListener('click',e=>{
+      const b=e.target.closest('[data-ft12]'); if(!b) return; e.stopPropagation();
+      fechar(el,true);
+      if(b.dataset.ft12==='cartao') abrirCartao(); else excluir(info);
+    });
+    p.insertBefore(a,el); el._ft12=a; return a;
+  }
+
+  // ════ gesto (em "captura", como o Lote 9, para não brigar com os outros deslizes) ════
+  let el=null,info=null,x0=0,y0=0,dx=0,horiz=null,base=0,fundo=null,camadaEsq=null,passou=false;
   det.addEventListener('touchstart',e=>{
-    const el=e.target.closest('.cal-conta-item'); it=null;
-    if(!el||e.target.closest('button')||!botaoFatura(el)) return;
-    it=el; const t=e.touches[0]; x0=t.clientX; y0=t.clientY; dx=0; horiz=null; passou=false; f=null;
-  },{passive:true});
+    const alvo=e.target.closest('.cal-conta-item');
+    if(aberto&&alvo!==aberto&&!e.target.closest('.ft12-acoes')) fechar();
+    el=null;
+    if(!alvo||e.target.closest('button')) return;
+    const d=dados(alvo); if(!d) return;
+    el=alvo; info=d; const t=e.touches[0]; x0=t.clientX; y0=t.clientY; dx=0; horiz=null; fundo=null; camadaEsq=null; passou=false;
+    base=alvo.classList.contains('ft9-aberto')?-ABRE:0;
+  },{capture:true,passive:true});
   det.addEventListener('touchmove',e=>{
-    if(!it) return; const t=e.touches[0], ddx=t.clientX-x0, ddy=t.clientY-y0;
+    if(!el) return; const t=e.touches[0], ddx=t.clientX-x0, ddy=t.clientY-y0;
     if(horiz===null&&(Math.abs(ddx)>8||Math.abs(ddy)>8)) horiz=Math.abs(ddx)>Math.abs(ddy);
     if(!horiz) return;
-    e.preventDefault();
-    if(!f){ f=fundo(it); it.classList.add('ft12-on'); }
-    let v=ddx, a=Math.abs(v); if(a>MAX) v=Math.sign(v)*(MAX+(a-MAX)*0.25); dx=v;
-    it.style.transform=`translate3d(${dx}px,0,0)`;
-    f.classList.toggle('dir',dx>0); f.classList.toggle('esq',dx<0);
-    const ok=Math.abs(dx)>LIMITE; f.classList.toggle('ok',ok);
-    if(ok!==passou){ passou=ok; if(ok) vibrar('leve'); }
-  },{passive:false});
-  function soltar(){
-    if(!it) return; const el=it, d=f, v=dx; it=null; f=null;
-    el.classList.remove('ft12-on'); el.style.transform='';
-    if(d) setTimeout(()=>d.remove(),260);
-    if(!horiz||Math.abs(v)<=LIMITE) return;
-    el.classList.add('ft12-solto'); setTimeout(()=>el.classList.remove('ft12-solto'),300);
-    if(v>0){ const b=botaoFatura(el); if(b) setTimeout(()=>b.click(),120); }
-    else setTimeout(()=>{ try{ if(typeof ftAbrirAba==='function') ftAbrirAba('cartoes'); else { const b=document.querySelector('[data-tab="cartoes"]'); if(b) b.click(); } }catch(e){} },120);
+    e.preventDefault(); e.stopPropagation();
+    let v=base+ddx;
+    el.classList.add('ft9-arrastando');
+    if(v>0){ // direita: pagar
+      if(camadaEsq){ fechar(el,true); camadaEsq=null; el.classList.add('ft9-arrastando'); }
+      if(!fundo) fundo=camada(el,'ft-sw-fundo ft12-pagar','<span>💳 Pagar fatura</span>');
+      if(v>MAX) v=MAX+(v-MAX)*0.25;
+      const ok=v>LIMITE; fundo.classList.toggle('ok',ok); if(ok!==passou){ passou=ok; if(ok) vibrar('leve'); }
+    } else { // esquerda: ações
+      if(fundo){ fundo.remove(); fundo=null; passou=false; }
+      if(!camadaEsq) camadaEsq=acoes(el,info);
+      if(v<-ABRE) v=-ABRE+(v+ABRE)*0.25;
+    }
+    dx=v; el.style.transform=`translate3d(${dx}px,0,0)`;
+  },{capture:true,passive:false});
+  function soltar(e){
+    if(!el) return; const it=el, d=info, v=dx, f=fundo; el=null; fundo=null;
+    if(horiz) e.stopPropagation();
+    if(!horiz) return;
+    it.classList.remove('ft9-arrastando');
+    if(v>0){
+      it.style.transform=''; if(f) setTimeout(()=>f.remove(),260);
+      if(v>LIMITE){ vibrar('sucesso'); setTimeout(()=>{ try{ if(d.cartaoId) abrirPagamentoFatura(d.cartaoId,d.mes,d.ano); else d.botao.click(); }catch(err){ console.error('FT12 pagar',err); } },180); }
+    } else if(v<-MIN){
+      it.classList.add('ft9-aberto'); it.style.transform=`translate3d(${-ABRE}px,0,0)`; aberto=it; vibrar('leve');
+    } else fechar(it);
+    // o "clique" que vem depois do arrasto não faz nada
+    it.classList.add('ft12-solto'); setTimeout(()=>it.classList.remove('ft12-solto'),350);
   }
-  det.addEventListener('touchend',soltar); det.addEventListener('touchcancel',soltar);
-  // marca as faturas como deslizáveis (dica visual sutil)
-  const marcar=()=>det.querySelectorAll('.cal-conta-item').forEach(el=>{ if(botaoFatura(el)) el.classList.add('ft12-fat'); });
-  new MutationObserver(marcar).observe(det,{childList:true,subtree:true}); marcar();
+  det.addEventListener('touchend',soltar,true);
+  det.addEventListener('touchcancel',soltar,true);
+  det.addEventListener('click',e=>{
+    const it=e.target.closest('.cal-conta-item');
+    if(it&&it.classList.contains('ft12-solto')){ e.stopPropagation(); e.preventDefault(); return; }
+    if(aberto&&!e.target.closest('.ft12-acoes')){ e.stopPropagation(); e.preventDefault(); fechar(); }
+  },true);
+  const marcar=()=>det.querySelectorAll('.cal-conta-item').forEach(x=>{ if(dados(x)) x.classList.add('ft12-fat'); });
+  new MutationObserver(()=>{ marcar(); if(aberto&&!document.body.contains(aberto)) aberto=null; }).observe(det,{childList:true,subtree:true}); marcar();
 })();
 </script>
 
