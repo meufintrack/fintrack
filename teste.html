@@ -1649,6 +1649,18 @@ html.ft-tour-on,html.ft-tour-on body{overflow:hidden}
 html[data-tema="escuro"] .ft-ex-dica{background:rgba(25,195,125,.10)}
 .ft-ex-mini{font-size:11px;color:var(--muted);margin-top:4px;text-align:center}
 
+/* ═══ FT2 Lote 12: deslizar a fatura ═══ */
+.cal-conta-item.ft12-fat{position:relative;z-index:1;background:var(--card)}
+.cal-conta-item.ft12-on{border-radius:14px;transition:none!important}
+.cal-conta-item.ft12-solto{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.ft12-fundo{position:absolute;z-index:0;border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:800;font-size:13px;background:var(--purp);color:var(--pur)}
+.ft12-fundo span{opacity:0;transition:opacity .15s,transform .15s}
+.ft12-fundo.dir .e,.ft12-fundo.esq .d{opacity:.6}
+.ft12-fundo.ok.dir{background:var(--pur);color:#fff}
+.ft12-fundo.ok.esq{background:var(--blue);color:#fff}
+.ft12-fundo.ok span{transform:scale(1.06)}
+.ft12-fundo.ok.dir .e,.ft12-fundo.ok.esq .d{opacity:1}
+
 </style>
 </head>
 <body>
@@ -9651,6 +9663,57 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',dicaExtra); else dicaExtra();
   setTimeout(dicaExtra,3000);
+})();
+</script>
+
+<script>
+// ═════════ FT2 — Lote 12: deslizar a FATURA na agenda ═════════
+// Direita → abre o pagamento da fatura (o mesmo do botão "Pagar", com o valor que falta já preenchido).
+// Esquerda → abre a aba Cartões. Não paga nada sozinho: quem confirma é a janela de pagamento.
+(function(){
+  'use strict';
+  const det=document.getElementById('cal-day-detail'); if(!det) return;
+  const LIMITE=80, MAX=140;
+  const botaoFatura=it=>[...it.querySelectorAll('.pago-btn')].find(b=>/abrirPagamentoFatura/.test(b.getAttribute('onclick')||''));
+  const vibrar=t=>{ try{ window.webkit.messageHandlers.ftHaptic.postMessage(t); }catch(e){} };
+  let it=null,f=null,x0=0,y0=0,dx=0,horiz=null,passou=false;
+  function fundo(el){
+    const d=document.createElement('div'); d.className='ft12-fundo';
+    d.innerHTML='<span class="e">💳 Pagar fatura</span><span class="d">Ver cartão ›</span>';
+    Object.assign(d.style,{top:el.offsetTop+'px',left:el.offsetLeft+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
+    if(getComputedStyle(el.parentNode).position==='static') el.parentNode.style.position='relative';
+    el.parentNode.insertBefore(d,el); return d;
+  }
+  det.addEventListener('touchstart',e=>{
+    const el=e.target.closest('.cal-conta-item'); it=null;
+    if(!el||e.target.closest('button')||!botaoFatura(el)) return;
+    it=el; const t=e.touches[0]; x0=t.clientX; y0=t.clientY; dx=0; horiz=null; passou=false; f=null;
+  },{passive:true});
+  det.addEventListener('touchmove',e=>{
+    if(!it) return; const t=e.touches[0], ddx=t.clientX-x0, ddy=t.clientY-y0;
+    if(horiz===null&&(Math.abs(ddx)>8||Math.abs(ddy)>8)) horiz=Math.abs(ddx)>Math.abs(ddy);
+    if(!horiz) return;
+    e.preventDefault();
+    if(!f){ f=fundo(it); it.classList.add('ft12-on'); }
+    let v=ddx, a=Math.abs(v); if(a>MAX) v=Math.sign(v)*(MAX+(a-MAX)*0.25); dx=v;
+    it.style.transform=`translate3d(${dx}px,0,0)`;
+    f.classList.toggle('dir',dx>0); f.classList.toggle('esq',dx<0);
+    const ok=Math.abs(dx)>LIMITE; f.classList.toggle('ok',ok);
+    if(ok!==passou){ passou=ok; if(ok) vibrar('leve'); }
+  },{passive:false});
+  function soltar(){
+    if(!it) return; const el=it, d=f, v=dx; it=null; f=null;
+    el.classList.remove('ft12-on'); el.style.transform='';
+    if(d) setTimeout(()=>d.remove(),260);
+    if(!horiz||Math.abs(v)<=LIMITE) return;
+    el.classList.add('ft12-solto'); setTimeout(()=>el.classList.remove('ft12-solto'),300);
+    if(v>0){ const b=botaoFatura(el); if(b) setTimeout(()=>b.click(),120); }
+    else setTimeout(()=>{ try{ if(typeof ftAbrirAba==='function') ftAbrirAba('cartoes'); else { const b=document.querySelector('[data-tab="cartoes"]'); if(b) b.click(); } }catch(e){} },120);
+  }
+  det.addEventListener('touchend',soltar); det.addEventListener('touchcancel',soltar);
+  // marca as faturas como deslizáveis (dica visual sutil)
+  const marcar=()=>det.querySelectorAll('.cal-conta-item').forEach(el=>{ if(botaoFatura(el)) el.classList.add('ft12-fat'); });
+  new MutationObserver(marcar).observe(det,{childList:true,subtree:true}); marcar();
 })();
 </script>
 
