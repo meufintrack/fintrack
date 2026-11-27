@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="FinTrack">
 <meta name="theme-color" content="#0E7A4E">
+<link rel="manifest" href="manifest-teste.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
 // FT2: tema (claro/escuro/automático) e "esconder valores" aplicados antes de desenhar a tela
@@ -71,12 +73,6 @@ window._ftCss=function(n,fb){try{var v=getComputedStyle(document.documentElement
     const fav=document.createElement('link');
     fav.rel='icon'; fav.type='image/png'; fav.href=makeIcon(64);
     document.head.appendChild(fav);
-    const m={name:'FinTrack',short_name:'FinTrack',start_url:'/',display:'standalone',
-      background_color:'#0E7A4E',theme_color:'#0E7A4E',orientation:'portrait'};
-    const bl=new Blob([JSON.stringify(m)],{type:'application/json'});
-    const ml=document.createElement('link');
-    ml.rel='manifest'; ml.href=URL.createObjectURL(bl);
-    document.head.appendChild(ml);
   });
 })();
 </script>
@@ -1470,6 +1466,138 @@ html,body{overflow-x:clip;max-width:100%}
   .ft9-vazio .cal-detail-empty{padding:30px 10px}
 }
 @media (prefers-reduced-motion:reduce){.ft9-chk,.cal-conta-item{transition:none!important}}
+
+/* ═══ FT2 Lote 10: Ajustes (celular = telas em pilha; iPad/notebook = duas colunas) ═══ */
+html.ft-aj-on,html.ft-aj-on body{overflow:hidden}
+.ft-aj{position:fixed;inset:0;z-index:1200;display:none;background:rgba(5,12,9,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ft-aj.op{display:flex;align-items:center;justify-content:center}
+.ft-aj-win{position:relative;display:flex;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:var(--font);overflow:hidden;animation:ftAjIn .25s ease}
+@keyframes ftAjIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ft-aj-nav,.ft-aj-pg{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ft-aj-nav{width:100%}
+.ft-aj-pg{display:none;width:100%}
+.ft-aj.em-pg .ft-aj-nav{display:none}
+.ft-aj.em-pg .ft-aj-pg{display:flex}
+.ft-aj-top{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 10px;min-height:56px;flex-shrink:0}
+.ft-aj-nav .ft-aj-top b{font-family:var(--fd);font-size:28px;font-weight:800;flex:1;letter-spacing:-.5px}
+.ft-aj-pgt{font-family:var(--fd);font-size:17px;font-weight:800;flex:1;text-align:center}
+.ft-aj-back{background:none;border:none;color:var(--g1);font:700 15px var(--font);padding:6px 2px;cursor:pointer;white-space:nowrap}
+.ft-aj-x{width:34px;height:34px;border-radius:50%;border:none;background:var(--card);color:var(--muted);font-size:15px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08);flex-shrink:0}
+.ft-aj-pg .ft-aj-x{visibility:hidden}
+.ft-aj-list,.ft-aj-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.ft-aj-list{display:flex;flex-direction:column;gap:0;background:none}
+.ft-aj-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;background:var(--card);border:none;border-bottom:1px solid var(--border);color:var(--text);text-align:left;font-family:var(--font);cursor:pointer}
+.ft-aj-item:first-child{border-radius:16px 16px 0 0}
+.ft-aj-item:last-child{border-radius:0 0 16px 16px;border-bottom:none}
+.ft-aj-item:active{background:var(--bg)}
+.ft-aj-ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;flex-shrink:0}
+.ft-aj-ic svg{width:18px;height:18px}
+.ft-aj-in{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ft-aj-in b{font-size:15px;font-weight:700}
+.ft-aj-in small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft-aj-chev{color:var(--muted);font-size:22px;line-height:1;opacity:.6}
+.ft-aj-g{margin:18px 0 0}
+.ft-aj-g:first-child{margin-top:6px}
+.ft-aj-gt{font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:0 6px 7px}
+.ft-aj-gf{font-size:12px;color:var(--muted);margin:7px 6px 0;line-height:1.45}
+.ft-aj-card{background:var(--card);border-radius:16px;overflow:hidden}
+.ft-aj-row{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:52px;border-bottom:1px solid var(--border)}
+.ft-aj-row:last-child{border-bottom:none}
+.ft-aj-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ft-aj-rt b{font-size:14.5px;font-weight:600}
+.ft-aj-rt span{font-size:12px;color:var(--muted);line-height:1.35}
+.ft-aj-rd{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ft-sw{position:relative;display:inline-block;width:51px;height:31px;flex-shrink:0;cursor:pointer}
+.ft-sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.ft-sw i{position:absolute;inset:0;border-radius:31px;background:var(--border);transition:background .2s}
+.ft-sw i::after{content:'';position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .2s}
+.ft-sw input:checked+i{background:var(--g1)}
+.ft-sw input:checked+i::after{transform:translateX(20px)}
+.ft-sw input:disabled+i{opacity:.45}
+.ft-sw input:focus-visible+i{outline:2px solid var(--yel);outline-offset:2px}
+.ft-aj-time,.ft-aj-sel,.ft-aj-money input{font:600 14px var(--font);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:6px 8px;min-height:34px}
+.ft-aj-time{width:auto}
+.ft-aj-time:disabled,.ft-aj-sel:disabled,.ft-aj-money input:disabled{opacity:.45}
+.ft-aj-money{display:flex;align-items:center;gap:4px;color:var(--muted);font-weight:700;font-size:13px}
+.ft-aj-money input{width:84px;text-align:right}
+.ft-aj-btn{border:none;border-radius:12px;padding:11px 16px;background:var(--g1);color:#fff;font:800 14px var(--font);cursor:pointer;width:100%}
+.ft-aj-btn.sec{background:var(--bg);color:var(--g1);width:auto;padding:8px 14px;border:1px solid var(--border);font-size:13px}
+html[data-tema="escuro"] .ft-aj-btn.sec{color:var(--g3)}
+.ft-aj-gf .ft-aj-btn.sec{margin-top:8px}
+.ft-aj-pills{display:flex;gap:8px;padding:12px 14px;flex-wrap:wrap}
+.ft-aj-pills .ft-aj-btn.sec{flex:1;min-width:70px}
+.ft-aj-hero{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:18px;background:var(--card);margin:6px 0 0;border:1.5px solid var(--border)}
+.ft-aj-hero.ok{border-color:color-mix(in srgb,var(--g1) 45%,transparent);background:color-mix(in srgb,var(--g1) 9%,var(--card))}
+.ft-aj-hero.aviso{border-color:color-mix(in srgb,var(--yel) 55%,transparent);background:color-mix(in srgb,var(--yel) 10%,var(--card))}
+.ft-aj-hero.erro{border-color:color-mix(in srgb,var(--red) 50%,transparent);background:color-mix(in srgb,var(--red) 8%,var(--card))}
+.ft-aj-hero-ic{width:26px;height:26px;flex-shrink:0;color:var(--g1);margin-top:1px}
+.ft-aj-hero.aviso .ft-aj-hero-ic{color:var(--yel)}
+.ft-aj-hero.erro .ft-aj-hero-ic{color:var(--red)}
+.ft-aj-hero>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ft-aj-hero b{font-size:15.5px;font-weight:800}
+.ft-aj-hero span{font-size:13px;color:var(--muted);line-height:1.45}
+.ft-aj-hero-b{margin-top:8px}
+.ft-aj-prox{display:grid;grid-template-columns:1fr;gap:1px;padding:11px 14px;border-bottom:1px solid var(--border)}
+.ft-aj-prox:last-child{border-bottom:none}
+.ft-aj-prox span{font-size:11px;font-weight:800;color:var(--g1);text-transform:uppercase;letter-spacing:.4px}
+html[data-tema="escuro"] .ft-aj-prox span{color:var(--g3)}
+.ft-aj-prox b{font-size:14px;font-weight:700}
+.ft-aj-prox small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.ft-aj-vazio,.ft-aj-txt{padding:14px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.ft-aj-txt{color:var(--text)}
+.ft-aj-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
+.ft-aj-seg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:14px;border:2px solid var(--border);background:var(--bg);color:var(--text);font:700 13px var(--font);cursor:pointer}
+.ft-aj-seg button span{font-size:22px}
+.ft-aj-seg button.on{border-color:var(--g1);background:color-mix(in srgb,var(--g1) 10%,var(--card))}
+.ft-aj-step{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-bottom:1px solid var(--border);font-size:14px;line-height:1.5}
+.ft-aj-step:last-child{border-bottom:none}
+.ft-aj-step i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--g1);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}
+.ft-aj-inl{width:17px;height:17px;vertical-align:-3px;color:var(--blue)}
+.ft-aj-user{display:flex;align-items:center;gap:14px;padding:16px;background:var(--card);border-radius:18px;margin-top:6px}
+.ft-aj-user img,.ft-aj-av{width:56px;height:56px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.ft-aj-av{display:grid;place-items:center;background:var(--g1);color:#fff;font-size:22px;font-weight:800}
+.ft-aj-user>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ft-aj-user b{font-size:17px}
+.ft-aj-user span{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.ft-aj-danger{width:100%;padding:14px;border:none;background:var(--card);color:var(--red);font:700 15px var(--font);cursor:pointer}
+.ft-aj-sobre{display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 0 6px;text-align:center}
+.ft-aj-logo{width:64px;height:64px;padding:12px;border-radius:18px;background:linear-gradient(135deg,#0B5C3B,#19A56A);color:#fff;margin-bottom:6px}
+.ft-aj-sobre b{font-family:var(--fd);font-size:22px}
+.ft-aj-sobre span{font-size:12.5px;color:var(--muted)}
+/* telas largas: iPad, tablet, notebook */
+@media(min-width:768px){
+  .ft-aj.op{padding:24px}
+  .ft-aj-win{max-width:980px;height:min(760px,calc(100vh - 48px));border-radius:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+  .ft-aj-nav{width:300px;flex-shrink:0;border-right:1px solid var(--border);display:flex!important}
+  .ft-aj-pg{display:flex!important;flex:1}
+  .ft-aj-top{padding-top:16px}
+  .ft-aj-nav .ft-aj-x{display:none}
+  .ft-aj-pg .ft-aj-x{visibility:visible}
+  .ft-aj-back{visibility:hidden;width:0;padding:0;overflow:hidden}
+  .ft-aj-pgt{text-align:left;font-size:22px;padding-left:8px}
+  .ft-aj-list{padding:4px 12px 16px;gap:2px}
+  .ft-aj-item{border-radius:12px!important;border-bottom:none;background:none;padding:9px 10px}
+  .ft-aj-item.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .ft-aj-item:hover:not(.on){background:color-mix(in srgb,var(--card) 55%,transparent)}
+  .ft-aj-chev{display:none}
+  .ft-aj-body{padding:4px 28px 28px}
+  .ft-aj-body>*{max-width:640px}
+}
+@media(min-width:1200px){.ft-aj-win{max-width:1060px}}
+/* convite na tela inicial */
+.ft-conv{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px;margin:0 0 14px;border-radius:20px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--g1) 35%,var(--border));box-shadow:var(--sh)}
+.ft-conv-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--gpale);color:var(--g1);flex-shrink:0}
+.ft-conv-ic svg{width:22px;height:22px}
+.ft-conv-tx{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}
+.ft-conv-tx b{font-size:14.5px}
+.ft-conv-tx span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.ft-conv-b{display:flex;gap:8px;width:100%}
+.ft-conv-b button{flex:1;padding:11px;border-radius:12px;border:none;font:800 13.5px var(--font);cursor:pointer}
+.ft-conv-b .sim{background:var(--g1);color:#fff}
+.ft-conv-b .nao{background:var(--bg);color:var(--text)}
+@media(min-width:768px){.ft-conv-b{width:auto}.ft-conv-b button{flex:none;padding:10px 16px}}
+/* no celular o botão de tema vai pra dentro dos Ajustes, pra caber o de Ajustes no topo */
+@media(max-width:600px){.hdr #ft-tema{display:none!important}}
 
 </style>
 </head>
@@ -8828,6 +8956,431 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
     }
   });
   document.body.classList.add('ft9');
+})();
+</script>
+
+<script>
+// ═════════ FT2 — Lote 10: Ajustes de app + avisos (iPhone app, site na Tela de Início, notebook) ═════════
+// Guarda as preferências em S.avisosCfg (vai junto com os dados, vale em todo aparelho da conta).
+// Não mexe em saldo, contas ou pagamentos: só LÊ contasDoDia/S para montar os avisos.
+(function(){
+  'use strict';
+  const VAPID='BMZ-b69eZyFIRIbZWp7YEpooQCJCj-AkLI4RoQRe1P0IjAXNsRkIiesKu19bTJ6FtOr6Ej8k8o2mhPwMrCTWSXQ';
+  const VERSAO='FinTrack 2.0 · versão 10 (27/11/2026)';
+  const $=id=>document.getElementById(id);
+  const lsG=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}};
+  const lsS=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+  const num=v=>Number(v)||0;
+  const esc=s=>String(s==null?'':s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+  const iso=(a,m,d)=>`${a}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  const dinheiro=v=>{try{return fmtM(num(v));}catch(e){return 'R$ '+num(v).toFixed(2);}};
+  const toast=t=>{try{showToast(t);}catch(e){}};
+  const ponte=()=>window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.ftAvisos;
+  const NO_APP=!!ponte();
+  const UA=navigator.userAgent||'';
+  const ANDROID=/Android/i.test(UA);
+  const IPAD=!ANDROID&&(/iPad/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1));
+  const IOS=!ANDROID&&(/iPhone|iPod/.test(UA)||IPAD);
+  const MAC=/Macintosh/.test(UA)&&!IPAD;
+  const SAFARI=/Safari/.test(UA)&&!/Chrome|CriOS|FxiOS|EdgiOS|Edg\//.test(UA);
+  const instalado=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){return false;}};
+  const PUSH_OK=('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
+  const PAGINA=(location.pathname.split('/').pop()||'index.html');
+  const aparelho=IPAD?'iPad':IOS?'iPhone':ANDROID?'celular':MAC?'Mac':'computador';
+  const perfilId=()=>String((typeof _perfilAtual!=='undefined'&&_perfilAtual)||'eu');
+  const perfilKey=()=>perfilId().replace(/[^A-Za-z0-9_-]/g,'_')||'eu';
+  const logado=()=>typeof _uid!=='undefined'&&!!_uid&&!!window._fb;
+
+  // ════ preferências ════
+  const PADRAO={ligado:true, noDia:true, horaDia:'09:00', vespera:true, horaVespera:'19:00', antes:0, horaAntes:'09:00',
+    tipos:{fixo:true, parcela:true, 'fatura-cartao':true, emprestimo:true, lembrete:true},
+    valorMin:0, atrasadas:true, mostrarValor:true, renda:false, horaRenda:'08:00', resumo:false, diaResumo:0, horaResumo:'18:00', pausaAte:0};
+  function cfg(){
+    const c=(S&&S.avisosCfg&&typeof S.avisosCfg==='object')?S.avisosCfg:{};
+    return Object.assign({},PADRAO,c,{tipos:Object.assign({},PADRAO.tipos,c.tipos||{})});
+  }
+  function setCfg(mud){
+    const c=cfg(); Object.assign(c,mud);
+    S.avisosCfg=JSON.parse(JSON.stringify(c));
+    try{ save(); }catch(e){ console.error('FT10 salvar',e); }
+  }
+  window.ftAvisosCfg=cfg;
+
+  // ════ monta a lista de avisos (próximos ~6 semanas) ════
+  const hhmm=t=>{const p=String(t||'09:00').split(':');return [Math.min(23,Math.max(0,parseInt(p[0])||0)),Math.min(59,Math.max(0,parseInt(p[1])||0))];};
+  const em=(d,t)=>{const [H,M]=hhmm(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),H,M).getTime();};
+  const maisDias=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+  function itensDoDia(d,c){
+    const a=d.getFullYear(), m=d.getMonth()+1, dd=d.getDate(), out=[];
+    let contas=[]; try{ contas=(window.contasDoDia||contasDoDia)(dd,m,a)||[]; }catch(e){ contas=[]; }
+    contas.forEach(x=>{
+      if(!x||x.pago) return;
+      if(c.tipos[x.tipo]===false) return;
+      if(c.valorMin>0&&num(x.valor)<c.valorMin) return;
+      out.push({nome:String(x.nome||'Conta'), valor:num(x.valor), receber:x.tipo==='emprestimo'&&x.empTipo==='emprestei'});
+    });
+    if(c.tipos.lembrete!==false) (Array.isArray(S.lembretes)?S.lembretes:[]).forEach(l=>{
+      if(l&&l.data===iso(a,m,dd)&&l.texto) out.push({nome:String(l.texto), lembrete:true});
+    });
+    return out;
+  }
+  function texto(itens,q,c){
+    const contas=itens.filter(i=>!i.lembrete), notas=itens.filter(i=>i.lembrete);
+    const mv=c.mostrarValor;
+    if(itens.length===1){
+      const i=itens[0];
+      if(i.lembrete) return {titulo:`📝 Lembrete ${q}`, corpo:i.nome};
+      return {titulo:`${i.receber?'💰 Receber':'📌 Vence'} ${q}: ${i.nome}`, corpo:mv?`${dinheiro(i.valor)} · toque para abrir o FinTrack`:'Toque para ver no FinTrack'};
+    }
+    const partes=[];
+    if(contas.length) partes.push(`${contas.length} conta${contas.length>1?'s':''}`);
+    if(notas.length) partes.push(`${notas.length} lembrete${notas.length>1?'s':''}`);
+    const pagar=contas.filter(i=>!i.receber).reduce((s,i)=>s+i.valor,0);
+    let corpo=itens.map(i=>i.lembrete?`📝 ${i.nome}`:(mv?`${i.nome} (${dinheiro(i.valor)})`:i.nome)).join(', ');
+    if(corpo.length>170) corpo=corpo.slice(0,167)+'…';
+    if(mv&&pagar>0&&contas.length>1) corpo=`Total ${dinheiro(pagar)} · `+corpo;
+    return {titulo:`📌 ${partes.join(' e ')} ${q}`, corpo};
+  }
+  function lista(){
+    const c=cfg(); if(!c.ligado) return [];
+    const out=[], agora=Date.now(), h=new Date(), hoje=new Date(h.getFullYear(),h.getMonth(),h.getDate());
+    const pk=perfilKey(), DIAS=42, antes=Math.max(0,Math.min(14,parseInt(c.antes)||0));
+    const cache={}; const doDia=i=>(cache[i]=cache[i]||itensDoDia(maisDias(hoje,i),c));
+    for(let i=0;i<=DIAS;i++){
+      const d=maisDias(hoje,i), its=doDia(i), k=iso(d.getFullYear(),d.getMonth()+1,d.getDate());
+      if(its.length){
+        if(c.noDia) out.push({id:`${pk}-${k}-d`, quando:em(d,c.horaDia), ...texto(its,'hoje',c)});
+        if(c.vespera) out.push({id:`${pk}-${k}-v`, quando:em(maisDias(d,-1),c.horaVespera), ...texto(its,'amanhã',c)});
+        if(antes>1) out.push({id:`${pk}-${k}-a${antes}`, quando:em(maisDias(d,-antes),c.horaAntes), ...texto(its,`em ${antes} dias`,c)});
+      }
+      if(c.renda&&S.rendaMode==='semanal'&&d.getDay()===num(S.rendaDiaSemana)){
+        const v=num(S.rendaBaseSemanal||S.rendaBase);
+        out.push({id:`${pk}-${k}-r`, quando:em(d,c.horaRenda), titulo:'💰 Hoje é dia de receber', corpo:(c.mostrarValor&&v?`${dinheiro(v)} · `:'')+'Toque para confirmar no FinTrack'});
+      }
+      if(c.resumo&&d.getDay()===num(c.diaResumo)&&i<DIAS-7){
+        let n=0,t=0; for(let j=1;j<=7;j++) doDia(i+j).forEach(x=>{ if(!x.lembrete&&!x.receber){n++;t+=x.valor;} });
+        out.push({id:`${pk}-${k}-s`, quando:em(d,c.horaResumo), titulo:'🗓️ Sua próxima semana',
+          corpo:n?`${n} conta${n>1?'s':''} pra pagar nos próximos 7 dias`+(c.mostrarValor?` · ${dinheiro(t)}`:''):'Nenhuma conta nos próximos 7 dias 🎉'});
+      }
+    }
+    // contas que já venceram este mês e ainda não foram pagas: lembra nas próximas 3 manhãs
+    if(c.atrasadas&&c.noDia!==undefined){
+      const atr=[]; for(let d=1;d<hoje.getDate();d++) itensDoDia(new Date(hoje.getFullYear(),hoje.getMonth(),d),c).forEach(x=>{ if(!x.lembrete&&!x.receber) atr.push(x); });
+      if(atr.length) for(let i=0;i<=3;i++){
+        const d=maisDias(hoje,i), k=iso(d.getFullYear(),d.getMonth()+1,d.getDate());
+        const tot=atr.reduce((s,x)=>s+x.valor,0);
+        let corpo=atr.map(x=>c.mostrarValor?`${x.nome} (${dinheiro(x.valor)})`:x.nome).join(', '); if(corpo.length>150) corpo=corpo.slice(0,147)+'…';
+        out.push({id:`${pk}-${k}-atr`, quando:em(d,c.horaDia)+60000, titulo:atr.length===1?`⚠️ Conta atrasada: ${atr[0].nome}`:`⚠️ ${atr.length} contas atrasadas`+(c.mostrarValor?` · ${dinheiro(tot)}`:''), corpo:corpo+' · já pagou? marque no FinTrack'});
+      }
+    }
+    const pausa=num(c.pausaAte);
+    return out.filter(x=>x.quando>agora&&!(pausa&&x.quando<pausa)).sort((a,b)=>a.quando-b.quando).slice(0,60);
+  }
+  window.ftListaAvisos=lista; // usado nos testes
+
+  // ════ manda a lista pro app do iPhone ou pra nuvem (o GitHub manda os avisos do site) ════
+  const pushRef=()=>window._fb.doc(window._fb.db,'users',_uid,'meta','ftpush');
+  const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36);};
+  let temAparelho=null, temAparelhoEm=0, timer=null, ultimaSig='';
+  async function contaTemAparelho(){
+    if(temAparelho!==null&&Date.now()-temAparelhoEm<600000) return temAparelho;
+    try{ const s=await window._fb.getDoc(pushRef()); const d=s.exists()?s.data():{}; temAparelho=Object.keys(d.subs||{}).length>0; }
+    catch(e){ temAparelho=lsG('ft10_push','')==='1'; }
+    temAparelhoEm=Date.now(); return temAparelho;
+  }
+  async function sincronizar(forcar){
+    if(!logado()||!S||!S.ultimaAt) return;
+    let l; try{ l=lista(); }catch(e){ console.error('FT10 avisos',e); return; }
+    if(NO_APP){ try{ ponte().postMessage({lista:l}); }catch(e){} return; }
+    if(!forcar&&!(await contaTemAparelho())) return;
+    const assin=hash(JSON.stringify(l)), k=`ft10_av_${_uid}_${perfilKey()}`;
+    if(!forcar&&lsG(k,'')===assin) return;
+    try{
+      await window._fb.setDoc(pushRef(),{perfis:{[perfilKey()]:{lista:l,at:Date.now(),pagina:PAGINA}}},{merge:true});
+      lsS(k,assin);
+    }catch(e){ console.warn('FT10 nuvem dos avisos',e); }
+  }
+  window.ftSincAvisos=sincronizar;
+  const sig=()=>[S&&S.ultimaAt,new Date().toDateString(),perfilId(),JSON.stringify((S&&S.avisosCfg)||{})].join('|');
+  setInterval(()=>{
+    if(!logado()||!S||!S.ultimaAt) return;
+    const s=sig(); if(s===ultimaSig) return; ultimaSig=s;
+    clearTimeout(timer); timer=setTimeout(()=>sincronizar(false),1500);
+  },3000);
+
+  // ════ service worker + ativar avisos neste aparelho ════
+  let regSW=null;
+  if(PUSH_OK&&!NO_APP&&location.protocol==='https:'){
+    navigator.serviceWorker.register('sw.js').then(r=>{regSW=r;}).catch(e=>console.warn('FT10 sw',e));
+  }
+  const b64=s=>{const p='='.repeat((4-s.length%4)%4);const r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0));};
+  async function inscricaoAtual(){
+    if(!PUSH_OK) return null;
+    try{ const r=regSW||await navigator.serviceWorker.getRegistration(); return r?await r.pushManager.getSubscription():null; }catch(e){ return null; }
+  }
+  function estadoAparelho(){
+    if(NO_APP) return 'app';
+    if(!PUSH_OK) return (IOS&&!instalado())?'instalar':'sem-suporte';
+    if(IOS&&!instalado()) return 'instalar';
+    if(Notification.permission==='denied') return 'bloqueado';
+    if(Notification.permission==='granted'&&lsG('ft10_push','')==='1') return 'ligado';
+    return 'desligado';
+  }
+  window.ftAtivarAvisos=async function(){
+    try{
+      if(!logado()){ toast('Entre na sua conta primeiro'); return false; }
+      const p=await Notification.requestPermission();
+      if(p!=='granted'){ toast('🔕 Avisos não permitidos'); render(); return false; }
+      const reg=regSW||await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+      let sub=await reg.pushManager.getSubscription();
+      if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+      const j=sub.toJSON();
+      await window._fb.setDoc(pushRef(),{subs:{[hash(j.endpoint)]:{endpoint:j.endpoint,keys:j.keys,ts:Date.now(),aparelho}}},{merge:true});
+      lsS('ft10_push','1'); temAparelho=true; temAparelhoEm=Date.now();
+      await sincronizar(true);
+      try{ await reg.showNotification('✅ Avisos ligados',{body:`Este ${aparelho} vai avisar das suas contas.`,icon:'icone-192.png',tag:'ft-teste'}); }catch(e){}
+      toast('🔔 Avisos ligados neste '+aparelho); render(); return true;
+    }catch(e){ console.error('FT10 ativar',e); toast('⚠️ Não deu pra ligar os avisos agora'); render(); return false; }
+  };
+  window.ftDesligarAparelho=async function(){
+    try{ const s=await inscricaoAtual(); if(s) await s.unsubscribe(); }catch(e){}
+    lsS('ft10_push',''); toast('🔕 Avisos desligados neste '+aparelho); render();
+  };
+  async function avisoTeste(){
+    if(NO_APP){
+      try{ ponte().postMessage({lista:[...lista(),{id:'teste-'+Date.now(),quando:Date.now()+5000,titulo:'✅ Teste do FinTrack',corpo:'Se você está vendo isto, os avisos estão funcionando.'}]}); }catch(e){}
+      toast('⏳ O aviso de teste chega em 5 segundos'); return;
+    }
+    if(estadoAparelho()!=='ligado'){ toast('Ligue os avisos neste aparelho primeiro'); return; }
+    try{ const reg=regSW||await navigator.serviceWorker.ready; await reg.showNotification('✅ Teste do FinTrack',{body:'Se você está vendo isto, os avisos estão funcionando.',icon:'icone-192.png',tag:'ft-teste'}); }
+    catch(e){ toast('⚠️ O aparelho não mostrou o aviso'); }
+  }
+
+  // Aviso antigo do site (só com a página aberta e não funciona no iPhone): desligado quando os avisos novos estão ativos.
+  try{
+    const velho=window.checkNotifications;
+    if(typeof velho==='function') window.checkNotifications=function(){
+      if(NO_APP||lsG('ft10_push','')==='1'||!cfg().ligado) return;
+      try{ velho(); }catch(e){}
+    };
+  }catch(e){}
+
+  // ════ instalar como app ════
+  let pedidoInstalar=null;
+  window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); pedidoInstalar=e; });
+  async function instalarAgora(){
+    if(!pedidoInstalar) return;
+    pedidoInstalar.prompt(); try{ await pedidoInstalar.userChoice; }catch(e){} pedidoInstalar=null; render();
+  }
+
+  // ════ tela de Ajustes ════
+  const I={ // ícones (traço) das seções
+    avisos:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+    aparencia:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    instalar:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/>',
+    calendario:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    dados:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+    conta:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    sobre:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+  };
+  const svg=(p,c)=>`<svg class="${c||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const SECOES=[
+    ['avisos','Avisos','#E8637A'],['aparencia','Aparência','#7B61FF'],['instalar','Usar como app','#0E7A4E'],
+    ['calendario','Calendário','#F39C12'],['dados','Dados e backup','#3498DB'],['conta','Conta e perfis','#5B6B63'],['sobre','Sobre','#8A8F98']
+  ];
+  let aberta=false, secao=null, raiz=null;
+
+  function resumoSecao(id){
+    const c=cfg();
+    if(id==='avisos'){ const e=estadoAparelho(); if(!c.ligado) return 'Desligados';
+      return e==='app'||e==='ligado'?'Ligados':e==='instalar'?'Instale o app primeiro':e==='bloqueado'?'Bloqueados no aparelho':'Toque para ligar'; }
+    if(id==='aparencia'){ const t=(window.ftGetTema&&ftGetTema())||'auto'; return {auto:'Automático',claro:'Claro',escuro:'Escuro'}[t]||''; }
+    if(id==='instalar') return (NO_APP||instalado())?'Já está como app ✓':'Ícone na tela de início';
+    if(id==='conta'){ try{ return (window._fb.auth.currentUser||{}).email||''; }catch(e){ return ''; } }
+    if(id==='sobre') return 'Versão 10';
+    return '';
+  }
+  const linha=(rot,dir,sub)=>`<div class="ft-aj-row"><div class="ft-aj-rt"><b>${rot}</b>${sub?`<span>${sub}</span>`:''}</div><div class="ft-aj-rd">${dir}</div></div>`;
+  const chave=(k,on,dis)=>`<label class="ft-sw"><input type="checkbox" data-k="${k}" ${on?'checked':''} ${dis?'disabled':''}><i></i></label>`;
+  const hora=(k,v,dis)=>`<input type="time" class="ft-aj-time" data-k="${k}" value="${esc(v)}" ${dis?'disabled':''}>`;
+  const grupo=(t,html,rodape)=>`<div class="ft-aj-g">${t?`<div class="ft-aj-gt">${t}</div>`:''}<div class="ft-aj-card">${html}</div>${rodape?`<div class="ft-aj-gf">${rodape}</div>`:''}</div>`;
+  const botao=(acao,txt,cls)=>`<button type="button" class="ft-aj-btn ${cls||''}" data-a="${acao}">${txt}</button>`;
+  const fmtQuando=ms=>{const d=new Date(ms), h=new Date(); const hoje=new Date(h.getFullYear(),h.getMonth(),h.getDate());
+    const dif=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-hoje)/86400000);
+    const dia=dif===0?'Hoje':dif===1?'Amanhã':d.toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});
+    return `${dia} · ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;};
+
+  function pgAvisos(){
+    const c=cfg(), e=estadoAparelho(), off=!c.ligado;
+    const est={
+      app:['ok','Ligados neste iPhone','O app agenda os avisos no próprio iPhone. Chegam mesmo com o app fechado.',''],
+      ligado:['ok',`Ligados neste ${aparelho}`,'Chegam mesmo com o FinTrack fechado (podem atrasar alguns minutos).',botao('desligar-ap','Desligar neste aparelho','sec')],
+      desligado:['aviso',`Desligados neste ${aparelho}`,'Toque no botão para o aparelho pedir sua permissão.',botao('ativar','🔔 Ligar avisos neste aparelho')],
+      bloqueado:['erro','Bloqueados pelo aparelho',IOS?'Abra Ajustes do iPhone → Notificações → FinTrack e ligue "Permitir Notificações".':'Clique no cadeado ao lado do endereço do site e permita Notificações.',''],
+      instalar:['aviso','Primeiro, coloque o FinTrack na Tela de Início',`No ${aparelho}, o site só pode mandar avisos quando está instalado como app.`,botao('ir-instalar','Ver como instalar')],
+      'sem-suporte':['erro','Este navegador não manda avisos','Use o Chrome, Edge ou Safari atualizados, ou o FinTrack instalado no celular.','']
+    }[e];
+    const prox=(()=>{ try{ return lista().slice(0,5); }catch(_){ return []; } })();
+    const pausa=num(c.pausaAte)>Date.now()?num(c.pausaAte):0;
+    return `
+      <div class="ft-aj-hero ${est[0]}">${svg(I.avisos,'ft-aj-hero-ic')}<div><b>${est[1]}</b><span>${est[2]}</span>${est[3]?`<div class="ft-aj-hero-b">${est[3]}</div>`:''}</div></div>
+      ${grupo('',linha('Avisos das contas',chave('ligado',c.ligado),'Liga ou desliga tudo, em todos os aparelhos'))}
+      ${pausa?grupo('',linha('⏸️ Pausados',botao('retomar','Retomar','sec'),`até ${new Date(pausa).toLocaleString('pt-BR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`)):''}
+      ${grupo('Quando avisar',
+        linha('No dia do vencimento',hora('horaDia',c.horaDia,off||!c.noDia)+chave('noDia',c.noDia,off))+
+        linha('Na véspera',hora('horaVespera',c.horaVespera,off||!c.vespera)+chave('vespera',c.vespera,off),'um dia antes, pra se planejar')+
+        linha('Com antecedência',`<select class="ft-aj-sel" data-k="antes" ${off?'disabled':''}>${[0,2,3,5,7,10].map(n=>`<option value="${n}" ${num(c.antes)===n?'selected':''}>${n?n+' dias antes':'Não'}</option>`).join('')}</select>`+(num(c.antes)?hora('horaAntes',c.horaAntes,off):'')),
+        'Se várias contas vencem no mesmo dia, chega um aviso só, com a lista.')}
+      ${grupo('O que avisar',
+        linha('Contas fixas',chave('t:fixo',c.tipos.fixo,off))+
+        linha('Parcelas',chave('t:parcela',c.tipos.parcela,off))+
+        linha('Faturas de cartão',chave('t:fatura-cartao',c.tipos['fatura-cartao'],off))+
+        linha('Empréstimos',chave('t:emprestimo',c.tipos.emprestimo,off),'a pagar e a receber')+
+        linha('Lembretes da agenda',chave('t:lembrete',c.tipos.lembrete,off))+
+        linha('Contas atrasadas',chave('atrasadas',c.atrasadas,off),'lembra por 3 manhãs, até você marcar como paga')+
+        linha('Só contas a partir de',`<div class="ft-aj-money"><span>R$</span><input type="number" inputmode="decimal" min="0" step="1" data-k="valorMin" value="${num(c.valorMin)||''}" placeholder="0" ${off?'disabled':''}></div>`,'deixe vazio para avisar todas'))}
+      ${grupo('Extras',
+        linha('Dia de receber',(S.rendaMode==='semanal'?hora('horaRenda',c.horaRenda,off||!c.renda):'')+chave('renda',c.renda,off||S.rendaMode!=='semanal'),S.rendaMode==='semanal'?'lembra de confirmar a renda da semana':'só para renda semanal')+
+        linha('Resumo da semana',`<select class="ft-aj-sel" data-k="diaResumo" ${off||!c.resumo?'disabled':''}>${['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'].map((n,i)=>`<option value="${i}" ${num(c.diaResumo)===i?'selected':''}>${n}</option>`).join('')}</select>`+hora('horaResumo',c.horaResumo,off||!c.resumo)+chave('resumo',c.resumo,off),'quantas contas e quanto vem nos próximos 7 dias'))}
+      ${grupo('Privacidade',linha('Mostrar valores no aviso',chave('mostrarValor',c.mostrarValor,off),'desligue se outras pessoas veem sua tela bloqueada'))}
+      ${grupo('Pausar',`<div class="ft-aj-pills">${botao('pausar:1','1 dia','sec')}${botao('pausar:3','3 dias','sec')}${botao('pausar:7','1 semana','sec')}${botao('pausar:30','1 mês','sec')}</div>`,'Pra férias ou dias corridos. Os avisos voltam sozinhos depois.')}
+      ${grupo('Próximos avisos',prox.length?prox.map(x=>`<div class="ft-aj-prox"><span>${fmtQuando(x.quando)}</span><b>${esc(x.titulo)}</b><small>${esc(x.corpo)}</small></div>`).join(''):`<div class="ft-aj-vazio">${off?'Avisos desligados.':pausa?'Pausados por enquanto.':'Nenhum aviso nas próximas semanas 🎉'}</div>`,
+        (e==='app'||e==='ligado')?botao('teste','Mandar um aviso de teste','sec'):'')}`;
+  }
+  function pgAparencia(){
+    const t=(window.ftGetTema&&ftGetTema())||'auto', hide=document.documentElement.classList.contains('ft-hide');
+    return grupo('Tema',`<div class="ft-aj-seg">${[['auto','🌗','Automático'],['claro','☀️','Claro'],['escuro','🌙','Escuro']].map(([k,e,n])=>`<button type="button" data-a="tema:${k}" class="${t===k?'on':''}"><span>${e}</span>${n}</button>`).join('')}</div>`,'"Automático" segue o modo claro/escuro do aparelho.')+
+      grupo('Privacidade',linha('Esconder valores',`<label class="ft-sw"><input type="checkbox" data-a="hide" ${hide?'checked':''}><i></i></label>`,'borra os números na tela; também pelo ícone do olho'));
+  }
+  function pgInstalar(){
+    if(NO_APP) return `<div class="ft-aj-hero ok">${svg(I.instalar,'ft-aj-hero-ic')}<div><b>Você já está no app do FinTrack</b><span>Este é o app instalado pelo Xcode. Os avisos e o Calendário já funcionam por aqui.</span></div></div>`;
+    if(instalado()) return `<div class="ft-aj-hero ok">${svg(I.instalar,'ft-aj-hero-ic')}<div><b>Já está instalado como app ✓</b><span>Abra sempre pelo ícone do FinTrack. Ele abre em tela cheia e recebe avisos.</span></div></div>`;
+    const passo=(n,t)=>`<div class="ft-aj-step"><i>${n}</i><div>${t}</div></div>`;
+    const comp='<svg class="ft-aj-inl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+    let passos='', dica='';
+    if(IOS&&!SAFARI) passos=passo(1,'Abra este endereço no <b>Safari</b>: no iPhone/iPad, só o Safari consegue instalar o app com avisos.')+passo(2,`Depois siga os passos do Safari: ${comp} Compartilhar → <b>Adicionar à Tela de Início</b>.`);
+    else if(IOS) passos=passo(1,`Toque em ${comp} <b>Compartilhar</b> ${IPAD?'no topo da tela':'na barra de baixo'} do Safari.`)+passo(2,'Role e toque em <b>Adicionar à Tela de Início</b>.')+passo(3,'Toque em <b>Adicionar</b>. O ícone verde do FinTrack aparece junto dos seus apps.')+passo(4,'Abra pelo ícone, entre com o Google e ligue os avisos em <b>Ajustes → Avisos</b>.'),
+      dica='Precisa do iOS 16.4 ou mais novo para os avisos.';
+    else if(pedidoInstalar) passos=`<div style="padding:14px">${botao('instalar-ja','⬇️ Instalar o FinTrack agora')}</div>`;
+    else if(ANDROID) passos=passo(1,'No Chrome, toque nos <b>três pontinhos ⋮</b>.')+passo(2,'Toque em <b>Instalar app</b> (ou "Adicionar à tela inicial").')+passo(3,'Abra pelo ícone e ligue os avisos em <b>Ajustes → Avisos</b>.');
+    else if(MAC&&SAFARI) passos=passo(1,'No Safari, clique em <b>Arquivo → Adicionar ao Dock…</b>')+passo(2,'O FinTrack vira um app no Dock, com janela própria e avisos do Mac.');
+    else passos=passo(1,'No Chrome ou Edge, clique no ícone <b>⊕ Instalar</b> no fim da barra de endereço (ou menu ⋮ → <b>Instalar FinTrack</b>).')+passo(2,'O FinTrack abre em janela própria, como programa, e recebe avisos.');
+    return `<div class="ft-aj-hero">${svg(I.instalar,'ft-aj-hero-ic')}<div><b>Use o FinTrack como um app</b><span>Ícone na tela de início, tela cheia sem barra do navegador e avisos das contas. Os dados são os mesmos da sua conta Google.</span></div></div>`+
+      grupo(`No seu ${aparelho}`,passos,dica);
+  }
+  function pgCalendario(){
+    return `<div class="ft-aj-hero">${svg(I.calendario,'ft-aj-hero-ic')}<div><b>Contas no Calendário</b><span>Manda as contas pendentes do mês da agenda pro Calendário do aparelho, com alerta. Se mandar de novo, não duplica.</span></div></div>`+
+      grupo('',`<div style="padding:14px">${botao('calendario','📅 Mandar o mês pro Calendário')}</div>`,'Dica: os avisos (em Ajustes → Avisos) já lembram de tudo sozinhos; o Calendário é útil pra ver as contas junto dos seus compromissos.');
+  }
+  function pgDados(){
+    let info='nunca feito neste aparelho'; const t=parseInt(lsG('ft_backup_em','0'))||0;
+    if(t){ const d=Math.floor((Date.now()-t)/86400000); info='último neste aparelho: '+(d===0?'hoje':d===1?'ontem':`há ${d} dias`); }
+    return grupo('Seus dados','<div class="ft-aj-txt">Tudo fica salvo na nuvem, na sua conta Google, e aparece igual em qualquer aparelho em que você entrar.</div>')+
+      grupo('Backup',linha('Baixar um backup',botao('backup','Baixar','sec'),info)+linha('Restaurar de um arquivo',botao('importar','Escolher','sec'),'substitui os dados atuais pelo do arquivo'),'Faça um backup antes de mudanças grandes. É um arquivo .json com tudo.')+
+      grupo('Relatórios e limpeza',linha('Extrato em PDF',botao('extrato','Abrir','sec'))+(typeof window.ftArrumar==='function'?linha('Arrumar parcelas',botao('arrumar','Abrir','sec'),'acha parcelas sem data ou já acabadas'):''));
+  }
+  function pgConta(){
+    let u={}; try{ u=window._fb.auth.currentUser||{}; }catch(e){}
+    const nome=esc(u.displayName||'Sua conta'), mail=esc(u.email||'');
+    const perf=esc(($('perfil-nome-hdr')||{}).textContent||'Eu');
+    return `<div class="ft-aj-user">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="">`:`<div class="ft-aj-av">${nome.charAt(0)}</div>`}<div><b>${nome}</b><span>${mail}</span></div></div>`+
+      grupo('Perfis',linha('Perfil aberto agora',botao('perfis','Trocar','sec'),perf),'Cada perfil tem as próprias contas e os próprios avisos.')+
+      grupo('',`<button type="button" class="ft-aj-danger" data-a="sair">Sair da conta</button>`);
+  }
+  function pgSobre(){
+    return `<div class="ft-aj-sobre">${svg('<rect x="2" y="2" width="20" height="20" rx="6"/><path d="M8 17V7h7M8 12h5"/>','ft-aj-logo')}<b>FinTrack</b><span>${VERSAO}</span></div>`+
+      grupo('Novidades desta versão','<div class="ft-aj-txt">• Tela de Ajustes em todos os aparelhos<br>• Avisos das contas mesmo com o app fechado<br>• Escolha de horários, véspera e antecedência<br>• Resumo da semana e aviso do dia de receber<br>• Pausar avisos e esconder valores no aviso<br>• Instalar como app no iPhone, iPad, Android, Mac e PC</div>');
+  }
+  const PGS={avisos:pgAvisos,aparencia:pgAparencia,instalar:pgInstalar,calendario:pgCalendario,dados:pgDados,conta:pgConta,sobre:pgSobre};
+
+  function montar(){
+    if(raiz) return raiz;
+    raiz=document.createElement('div'); raiz.id='ft-aj'; raiz.className='ft-aj'; raiz.setAttribute('role','dialog'); raiz.setAttribute('aria-modal','true'); raiz.setAttribute('aria-label','Ajustes');
+    raiz.innerHTML=`<div class="ft-aj-win"><nav class="ft-aj-nav"><div class="ft-aj-top"><b>Ajustes</b><button type="button" class="ft-aj-x" data-a="fechar" aria-label="Fechar">✕</button></div><div class="ft-aj-list"></div></nav>
+      <section class="ft-aj-pg"><div class="ft-aj-top"><button type="button" class="ft-aj-back" data-a="voltar" aria-label="Voltar">‹ Ajustes</button><b class="ft-aj-pgt"></b><button type="button" class="ft-aj-x" data-a="fechar" aria-label="Fechar">✕</button></div><div class="ft-aj-body"></div></section></div>`;
+    raiz.addEventListener('click',e=>{ if(e.target===raiz) fechar(); });
+    raiz.addEventListener('click',clique);
+    raiz.addEventListener('change',mudanca);
+    document.addEventListener('keydown',e=>{ if(aberta&&e.key==='Escape') fechar(); });
+    document.body.appendChild(raiz); return raiz;
+  }
+  const largo=()=>{try{return matchMedia('(min-width: 768px)').matches;}catch(e){return false;}};
+  function render(){
+    if(!aberta||!raiz) return;
+    if(!secao&&largo()) secao='avisos';
+    raiz.querySelector('.ft-aj-list').innerHTML=SECOES.map(([id,n,cor])=>`<button type="button" class="ft-aj-item ${secao===id?'on':''}" data-a="sec:${id}"><span class="ft-aj-ic" style="background:${cor}">${svg(I[id])}</span><span class="ft-aj-in"><b>${n}</b><small>${esc(resumoSecao(id))}</small></span><span class="ft-aj-chev">›</span></button>`).join('');
+    raiz.classList.toggle('em-pg',!!secao);
+    const s=SECOES.find(x=>x[0]===secao);
+    raiz.querySelector('.ft-aj-pgt').textContent=s?s[1]:'';
+    const body=raiz.querySelector('.ft-aj-body'), topo=body.scrollTop;
+    try{ body.innerHTML=s?PGS[secao]():''; }catch(e){ console.error('FT10 ajustes',e); body.innerHTML='<div class="ft-aj-vazio">Não deu pra abrir esta parte.</div>'; }
+    body.scrollTop=topo;
+  }
+  function abrir(sec){
+    montar(); aberta=true; secao=sec||null; raiz.classList.add('op'); document.documentElement.classList.add('ft-aj-on'); render();
+    const b=raiz.querySelector(secao?'.ft-aj-body':'.ft-aj-list'); if(b) b.scrollTop=0;
+  }
+  function fechar(){ aberta=false; if(raiz) raiz.classList.remove('op'); document.documentElement.classList.remove('ft-aj-on'); }
+  window.ftAjustes=abrir;
+
+  async function clique(e){
+    const b=e.target.closest('[data-a]'); if(!b||b.tagName==='INPUT') return;
+    const a=b.dataset.a;
+    if(a==='fechar') return fechar();
+    if(a==='voltar'){ secao=null; return render(); }
+    if(a.startsWith('sec:')){ secao=a.slice(4); render(); raiz.querySelector('.ft-aj-body').scrollTop=0; return; }
+    if(a.startsWith('tema:')){ try{ ftSetTema(a.slice(5)); }catch(_){} return render(); }
+    if(a.startsWith('pausar:')){ const d=parseInt(a.slice(7)); setCfg({pausaAte:Date.now()+d*86400000}); toast(`⏸️ Avisos pausados por ${d===1?'1 dia':d===7?'1 semana':d===30?'1 mês':d+' dias'}`); return render(); }
+    if(a==='retomar'){ setCfg({pausaAte:0}); toast('▶️ Avisos de volta'); return render(); }
+    if(a==='ativar') return ftAtivarAvisos();
+    if(a==='desligar-ap') return ftDesligarAparelho();
+    if(a==='ir-instalar'){ secao='instalar'; return render(); }
+    if(a==='instalar-ja') return instalarAgora();
+    if(a==='teste') return avisoTeste();
+    if(a==='calendario'){ fechar(); try{ ftExportarICS(); }catch(_){} return; }
+    if(a==='backup'){ try{ (window.ftBackup||exportJ)(); }catch(_){} return setTimeout(render,300); }
+    if(a==='importar'){ const i=$('imp-input'); if(i){ fechar(); i.click(); } return; }
+    if(a==='extrato'){ fechar(); try{ openExtrato(); }catch(_){} return; }
+    if(a==='arrumar'){ fechar(); try{ ftArrumar(); }catch(_){} return; }
+    if(a==='perfis'){ fechar(); try{ openPerfis(); }catch(_){} return; }
+    if(a==='sair'){ fechar(); try{ confirmLogout(); }catch(_){} return; }
+  }
+  function mudanca(e){
+    const el=e.target;
+    if(el.dataset.a==='hide'){ try{ ftToggleHide(); }catch(_){} return render(); }
+    const k=el.dataset.k; if(!k) return;
+    if(k.startsWith('t:')){ const t=cfg().tipos; t[k.slice(2)]=el.checked; setCfg({tipos:t}); }
+    else if(el.type==='checkbox') setCfg({[k]:el.checked});
+    else if(el.type==='time'){ if(/^\d{2}:\d{2}$/.test(el.value)) setCfg({[k]:el.value}); }
+    else if(k==='valorMin') setCfg({valorMin:Math.max(0,num(String(el.value).replace(',','.')))});
+    else setCfg({[k]:parseInt(el.value)||0});
+    if(k==='ligado') toast(el.checked?'🔔 Avisos ligados':'🔕 Avisos desligados em todos os aparelhos');
+    render();
+  }
+
+  // ════ botão de Ajustes no topo + convite pra ligar os avisos ════
+  function botaoTopo(){
+    const acts=document.querySelector('.hdr .ft-acts'); if(!acts||$('ft-aj-btn')) return;
+    const b=document.createElement('button'); b.className='ft-ibtn'; b.id='ft-aj-btn'; b.type='button';
+    b.setAttribute('aria-label','Ajustes'); b.title='Ajustes'; b.innerHTML=svg(I.gear); b.onclick=()=>abrir();
+    acts.appendChild(b);
+  }
+  function convite(){
+    const main=document.querySelector('.main'); if(!main||$('ft-conv')||!logado()) return;
+    const e=estadoAparelho(); if(e==='app'||e==='ligado'||e==='bloqueado'||e==='sem-suporte'||!cfg().ligado) return;
+    if(num(lsG('ft10_conv_ate','0'))>Date.now()) return;
+    const inst=e==='instalar';
+    const d=document.createElement('div'); d.id='ft-conv'; d.className='ft-conv';
+    d.innerHTML=`<div class="ft-conv-ic">${svg(inst?I.instalar:I.avisos)}</div><div class="ft-conv-tx"><b>${inst?'Instale o FinTrack como app':'Quer ser avisado das contas?'}</b><span>${inst?'Ícone na tela de início e avisos das contas, mesmo fechado.':'O '+aparelho+' avisa no dia e na véspera, mesmo com o app fechado.'}</span></div><div class="ft-conv-b"><button type="button" class="sim">${inst?'Como instalar':'Ligar avisos'}</button><button type="button" class="nao">Agora não</button></div>`;
+    d.querySelector('.sim').onclick=()=>{ d.remove(); inst?abrir('instalar'):(largo()?abrir('avisos'):ftAtivarAvisos().then(ok=>{ if(!ok) abrir('avisos'); })); };
+    d.querySelector('.nao').onclick=()=>{ lsS('ft10_conv_ate',String(Date.now()+7*86400000)); d.remove(); };
+    main.insertBefore(d,main.firstChild);
+  }
+  function iniciar(){ botaoTopo(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
+  // espera o login e os dados chegarem antes de convidar
+  const espera=setInterval(()=>{ if(logado()&&S&&S.ultimaAt){ clearInterval(espera); setTimeout(convite,2500); } },1000);
 })();
 </script>
 
