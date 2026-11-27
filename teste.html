@@ -1599,6 +1599,56 @@ html[data-tema="escuro"] .ft-aj-prox span{color:var(--g3)}
 /* no celular o botão de tema vai pra dentro dos Ajustes, pra caber o de Ajustes no topo */
 @media(max-width:600px){.hdr #ft-tema{display:none!important}}
 
+/* ═══ FT2 Lote 11: tutorial com holofote ═══ */
+html.ft-tour-on,html.ft-tour-on body{overflow:hidden}
+#ft-tour{position:fixed;inset:0;z-index:1300;animation:ftTourIn .35s ease both}
+#ft-tour.sai{animation:ftTourOut .3s ease both}
+@keyframes ftTourIn{from{opacity:0}to{opacity:1}}
+@keyframes ftTourOut{to{opacity:0}}
+.ft-tour-veu{position:absolute;inset:0;background:rgba(2,10,6,.58);-webkit-backdrop-filter:blur(7px) saturate(1.1);backdrop-filter:blur(7px) saturate(1.1);transition:clip-path .45s cubic-bezier(.3,.8,.3,1)}
+#ft-tour.centro .ft-tour-veu{background:radial-gradient(90% 60% at 50% 45%,rgba(14,122,78,.35),rgba(2,10,6,.72) 70%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ft-tour-anel{position:absolute;pointer-events:none;border:2.5px solid #3DD68C;box-shadow:0 0 0 4px rgba(61,214,140,.18),0 0 34px rgba(61,214,140,.55);transition:all .45s cubic-bezier(.3,.8,.3,1);animation:ftAnel 1.8s ease-in-out infinite}
+@keyframes ftAnel{50%{box-shadow:0 0 0 9px rgba(61,214,140,.08),0 0 44px rgba(61,214,140,.7)}}
+.ft-tour-card{position:absolute;color:#fff;border-radius:26px;padding:20px 18px 16px;font-family:var(--font);
+  background:linear-gradient(160deg,rgba(28,52,41,.82),rgba(10,22,17,.88));-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);
+  border:1px solid rgba(127,227,175,.32);box-shadow:0 24px 60px -12px rgba(0,0,0,.7),0 0 40px -12px rgba(25,195,125,.6);transition:left .45s cubic-bezier(.3,.8,.3,1),top .45s cubic-bezier(.3,.8,.3,1)}
+.ft-tour-card.entra .ft-tour-in{animation:ftTourTxt .4s ease both}
+@keyframes ftTourTxt{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.ft-tour-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ft-tour-ic{font-size:24px;line-height:1}
+.ft-tour-h b{font-family:var(--fd);font-size:19px;font-weight:800;flex:1;letter-spacing:-.3px}
+.ft-tour-n{font-size:11.5px;font-weight:700;color:#7FE3AF;background:rgba(127,227,175,.12);padding:4px 9px;border-radius:99px;white-space:nowrap}
+.ft-tour-x{font-size:14.5px;line-height:1.55;color:#d5e6dd}
+.ft-tour-x b,.ft-tour-hero p b{color:#fff}
+.ft-tour-pts{display:flex;gap:6px;justify-content:center;margin:16px 0 12px}
+.ft-tour-pts i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.22);transition:all .3s}
+.ft-tour-pts i.ok{background:rgba(127,227,175,.55)}
+.ft-tour-pts i.on{width:22px;background:#3DD68C}
+.ft-tour-b{display:flex;gap:8px;align-items:center}
+.ft-tour-b button{border:none;border-radius:14px;padding:13px 16px;font:800 14.5px var(--font);cursor:pointer}
+.ft-tour-b .sim{flex:1;background:linear-gradient(135deg,#19C37D,#0E7A4E);color:#fff;box-shadow:0 8px 20px -8px rgba(25,195,125,.8)}
+.ft-tour-b .nao{background:rgba(255,255,255,.08);color:#cfe0d7}
+.ft-tour-b .vol{padding:13px 15px}
+.ft-tour-b.col{flex-direction:column;align-items:stretch}
+.ft-tour-b small{text-align:center;font-size:12px;color:#9fb5aa;margin-top:2px}
+.ft-tour-b button:focus-visible{outline:2px solid #F3C04D;outline-offset:2px}
+.ft-tour-hero{text-align:center;padding:6px 4px 0}
+.ft-tour-logo{width:74px;height:74px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;font-size:36px;
+  background:linear-gradient(135deg,#0B5C3B,#19A56A);box-shadow:0 0 50px rgba(25,195,125,.75);animation:ftLogo 2.4s ease-in-out infinite}
+.ft-tour-logo svg{width:52px;height:52px}
+.ft-tour-logo.ok{background:linear-gradient(135deg,#19A56A,#3DD68C)}
+@keyframes ftLogo{50%{transform:translateY(-5px);box-shadow:0 0 70px rgba(25,195,125,.95)}}
+.ft-tour-hero h2{font-family:var(--fd);font-size:25px;font-weight:800;letter-spacing:-.6px;margin:0 0 8px}
+.ft-tour-hero p{font-size:14.5px;line-height:1.55;color:#d5e6dd;margin:0}
+.ft-tour-av{display:block;width:100%;margin-top:14px;padding:13px;border-radius:14px;border:1.5px solid rgba(127,227,175,.5);background:rgba(25,195,125,.14);color:#dffbec;font:800 14.5px var(--font);cursor:pointer}
+.ft-tour-ok{margin-top:14px;padding:11px;border-radius:14px;background:rgba(25,195,125,.14);color:#bff5d9;font-size:13.5px;font-weight:700}
+.ft-tour-ok.aviso{background:rgba(243,156,18,.14);color:#ffe2b0}
+@media(prefers-reduced-motion:reduce){#ft-tour,.ft-tour-veu,.ft-tour-anel,.ft-tour-card,.ft-tour-logo,.ft-tour-card.entra .ft-tour-in{animation:none!important;transition:none!important}}
+/* dica da renda extra */
+.ft-ex-dica{margin:0 0 12px;padding:12px 14px;border-radius:14px;font-size:12.5px;line-height:1.5;background:var(--gpale);color:var(--text);border:1px solid color-mix(in srgb,var(--g1) 30%,transparent)}
+html[data-tema="escuro"] .ft-ex-dica{background:rgba(25,195,125,.10)}
+.ft-ex-mini{font-size:11px;color:var(--muted);margin-top:4px;text-align:center}
+
 </style>
 </head>
 <body>
@@ -9126,6 +9176,7 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
     if(Notification.permission==='granted'&&lsG('ft10_push','')==='1') return 'ligado';
     return 'desligado';
   }
+  window.ftEstadoAvisos=estadoAparelho;
   window.ftAtivarAvisos=async function(){
     try{
       if(!logado()){ toast('Entre na sua conta primeiro'); return false; }
@@ -9148,8 +9199,8 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
   };
   async function avisoTeste(){
     if(NO_APP){
-      try{ ponte().postMessage({lista:[...lista(),{id:'teste-'+Date.now(),quando:Date.now()+5000,titulo:'✅ Teste do FinTrack',corpo:'Se você está vendo isto, os avisos estão funcionando.'}]}); }catch(e){}
-      toast('⏳ O aviso de teste chega em 5 segundos'); return;
+      try{ ponte().postMessage({lista:lista(),teste:{titulo:'✅ Teste do FinTrack',corpo:'Se você está vendo isto, os avisos estão funcionando.'}}); }catch(e){}
+      toast('⏳ O aviso de teste chega em 4 segundos (pode bloquear a tela)'); return;
     }
     if(estadoAparelho()!=='ligado'){ toast('Ligue os avisos neste aparelho primeiro'); return; }
     try{ const reg=regSW||await navigator.serviceWorker.ready; await reg.showNotification('✅ Teste do FinTrack',{body:'Se você está vendo isto, os avisos estão funcionando.',icon:'icone-192.png',tag:'ft-teste'}); }
@@ -9290,6 +9341,7 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
   }
   function pgSobre(){
     return `<div class="ft-aj-sobre">${svg('<rect x="2" y="2" width="20" height="20" rx="6"/><path d="M8 17V7h7M8 12h5"/>','ft-aj-logo')}<b>FinTrack</b><span>${VERSAO}</span></div>`+
+      grupo('Tutorial',`<div style="padding:14px">${botao('tour','👋 Ver o tutorial de novo','sec')}</div>`)+
       grupo('Novidades desta versão','<div class="ft-aj-txt">• Tela de Ajustes em todos os aparelhos<br>• Avisos das contas mesmo com o app fechado<br>• Escolha de horários, véspera e antecedência<br>• Resumo da semana e aviso do dia de receber<br>• Pausar avisos e esconder valores no aviso<br>• Instalar como app no iPhone, iPad, Android, Mac e PC</div>');
   }
   const PGS={avisos:pgAvisos,aparencia:pgAparencia,instalar:pgInstalar,calendario:pgCalendario,dados:pgDados,conta:pgConta,sobre:pgSobre};
@@ -9344,6 +9396,7 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
     if(a==='extrato'){ fechar(); try{ openExtrato(); }catch(_){} return; }
     if(a==='arrumar'){ fechar(); try{ ftArrumar(); }catch(_){} return; }
     if(a==='perfis'){ fechar(); try{ openPerfis(); }catch(_){} return; }
+    if(a==='tour'){ fechar(); try{ window.ftTutorial&&ftTutorial(true); }catch(_){} return; }
     if(a==='sair'){ fechar(); try{ confirmLogout(); }catch(_){} return; }
   }
   function mudanca(e){
@@ -9367,6 +9420,7 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
     acts.appendChild(b);
   }
   function convite(){
+    if(document.getElementById('ft-tour')) return;
     const main=document.querySelector('.main'); if(!main||$('ft-conv')||!logado()) return;
     const e=estadoAparelho(); if(e==='app'||e==='ligado'||e==='bloqueado'||e==='sem-suporte'||!cfg().ligado) return;
     if(num(lsG('ft10_conv_ate','0'))>Date.now()) return;
@@ -9381,6 +9435,222 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
   // espera o login e os dados chegarem antes de convidar
   const espera=setInterval(()=>{ if(logado()&&S&&S.ultimaAt){ clearInterval(espera); setTimeout(convite,2500); } },1000);
+})();
+</script>
+
+<script>
+// ═════════ FT2 — Lote 11: tutorial de boas-vindas (holofote com desfoque) + explicação da renda extra ═════════
+// Só mostra e explica; não mexe em contas, saldo ou pagamentos. "Concluir" grava S.tourVisto=true (vale em todo aparelho).
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const ssG=k=>{try{return sessionStorage.getItem(k);}catch(e){return null;}};
+  const ssS=(k,v)=>{try{sessionStorage.setItem(k,v);}catch(e){}};
+  const lsS=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+  const esc=s=>String(s==null?'':s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+  const logado=()=>typeof _uid!=='undefined'&&!!_uid;
+  const NO_APP=!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.ftAvisos);
+  const reduz=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}})();
+  const visivel=el=>{ if(!el) return false; const r=el.getBoundingClientRect(); const cs=getComputedStyle(el);
+    return r.width>4&&r.height>4&&cs.display!=='none'&&cs.visibility!=='hidden'&&cs.opacity!=='0'; };
+  function nome(){
+    try{ const u=window._fb&&window._fb.auth&&window._fb.auth.currentUser; const n=(u&&u.displayName||'').trim().split(/\s+/)[0]; if(n) return n; }catch(e){}
+    return '';
+  }
+
+  // ════ passos ════
+  const PASSOS=[
+    {id:'oi', alvo:null},
+    {id:'saldo', alvo:['#ft-hero','#k-saldo-real'], ic:'💰', t:'Seu saldo',
+     x:'Aqui fica quanto você tem na conta e <b>quanto sobra depois de pagar as contas do mês</b>. Conferiu o banco? Toque em <b>Atualizar</b>.'},
+    {id:'renda', alvo:['#ft-renda-chip','.btn-extra'], ic:'💵', t:'Sua renda e os extras',
+     x:'Toque aqui para dizer quanto você recebe (ex.: R$ 800 toda sexta). <b>Essa renda se repete sozinha</b>.<br><br>Ganhou um dinheiro a mais, tipo bico, venda ou presente? Use <b>+ Extra</b>: ele <b>soma no saldo uma vez só e não se repete</b>.'},
+    {id:'mais', alvo:['.ft-nav-add'], ic:'➕', t:'Adicionar contas e gastos',
+     x:'O <b>+</b> adiciona algo na tela em que você está: em <b>Contas fixas</b> cria uma conta de todo mês, em <b>Parcelas</b> uma compra parcelada, na <b>Semana</b> um gasto.<br><br>Para anotar um gasto rápido, use o atalho <b>Gasto</b>.'},
+    {id:'atalhos', alvo:['#ft-atalhos'], ic:'⚡', t:'Atalhos',
+     x:'<b>Gasto</b>, <b>Agenda</b>, <b>Cartões</b> e <b>Saldo</b> num toque, sem procurar.'},
+    {id:'contas', alvo:['#ft-prox'], ic:'📅', t:'Suas próximas contas',
+     x:'As contas dos próximos 7 dias e, em vermelho, as <b>atrasadas</b>.<br><br>Na lista de contas: <b>deslize para a direita para pagar</b> e <b>para a esquerda para editar ou excluir</b>. Errou? Aparece um <b>Desfazer</b>.'},
+    {id:'ajustes', alvo:['#ft-aj-btn'], ic:'⚙️', t:'Ajustes',
+     x:'Avisos das contas, tema claro/escuro, instalar como app, backup e mais. Dá para ver este tutorial de novo em <b>Ajustes → Sobre</b>.'},
+    {id:'fim', alvo:null}
+  ];
+
+  let tour=null, idx=0, raiz=null, ultimoAlvo=null;
+  function acharAlvo(p){
+    if(!p.alvo) return null;
+    for(const s of p.alvo){ const el=document.querySelector(s); if(visivel(el)) return el; }
+    return null;
+  }
+  const fixo=el=>{ for(let e=el;e&&e!==document.body;e=e.parentElement){ const p=getComputedStyle(e).position; if(p==='fixed'||p==='sticky') return true; } return false; };
+  function mostrarAlvo(el){
+    if(!el) return;
+    const r=el.getBoundingClientRect(), alto=innerHeight;
+    if(fixo(el)&&r.top>=0&&r.bottom<=alto) return; // fixo e visível: não precisa rolar
+    if(r.top<8||r.bottom>alto-220){
+      const y=Math.max(0,scrollY+r.top-Math.max(90,(alto-r.height)/2-120));
+      try{ window.scrollTo({top:y,behavior:'instant'}); }catch(e){ window.scrollTo(0,y); }
+    }
+  }
+
+  function montar(){
+    raiz=document.createElement('div'); raiz.id='ft-tour'; raiz.setAttribute('role','dialog'); raiz.setAttribute('aria-modal','true'); raiz.setAttribute('aria-label','Tutorial do FinTrack');
+    raiz.innerHTML=`<div class="ft-tour-veu"></div><div class="ft-tour-anel"></div><div class="ft-tour-card" role="document"><div class="ft-tour-in"></div></div>`;
+    document.body.appendChild(raiz);
+    raiz.addEventListener('click',e=>{
+      const b=e.target.closest('[data-t]'); if(!b) return;
+      const a=b.dataset.t;
+      if(a==='prox') ir(idx+1);
+      else if(a==='volta') ir(idx-1);
+      else if(a==='pular') fechar(false);
+      else if(a==='concluir') fechar(true);
+      else if(a==='avisos') ligarAvisos(b);
+      else if(a==='instalar'){ fechar(true); try{ ftAjustes('instalar'); }catch(_){} }
+    });
+    document.addEventListener('keydown',tecla);
+    addEventListener('resize',reposicionar);
+    document.documentElement.classList.add('ft-tour-on');
+  }
+  function tecla(e){ if(!raiz) return; if(e.key==='Escape') fechar(false); if(e.key==='ArrowRight') ir(idx+1); if(e.key==='ArrowLeft'&&idx>0) ir(idx-1); }
+
+  function pontos(){ return `<div class="ft-tour-pts">${PASSOS.map((_,i)=>`<i class="${i===idx?'on':i<idx?'ok':''}"></i>`).join('')}</div>`; }
+  function conteudo(p){
+    const n=nome();
+    if(p.id==='oi') return `<div class="ft-tour-hero"><div class="ft-tour-logo"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M13 31V14h15" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 23h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M24 30l4-5 3 3 4-6" stroke="#7FE3AF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>Bem-vindo${n?', '+esc(n):''} 👋</h2><p>Em <b>1 minutinho</b> eu te mostro onde fica tudo no FinTrack: saldo, renda, contas e avisos.</p></div>
+      ${pontos()}<div class="ft-tour-b"><button type="button" class="nao" data-t="pular">Pular</button><button type="button" class="sim" data-t="prox">Começar →</button></div>`;
+    if(p.id==='fim'){
+      const e=(typeof window.ftEstadoAvisos==='function')?ftEstadoAvisos():'sem-suporte';
+      let av='';
+      if(e==='app'||e==='ligado') av=`<div class="ft-tour-ok">✅ Os avisos já estão ligados neste aparelho.</div>`;
+      else if(e==='desligado') av=`<button type="button" class="ft-tour-av" data-t="avisos">🔔 Ligar avisos das contas</button>`;
+      else if(e==='instalar') av=`<button type="button" class="ft-tour-av" data-t="instalar">📲 Instalar como app (para ter avisos)</button>`;
+      return `<div class="ft-tour-hero"><div class="ft-tour-logo ok">🎉</div><h2>Pronto, é isso!</h2>
+        <p>O FinTrack te avisa <b>no dia e na véspera</b> de cada conta, até com o app fechado. Os horários você muda em <b>Ajustes → Avisos</b>.</p>${av}</div>
+        ${pontos()}<div class="ft-tour-b col"><button type="button" class="sim" data-t="concluir">Concluir tutorial</button><small>Ele não aparecerá mais. Para rever: Ajustes → Sobre.</small></div>`;
+    }
+    return `<div class="ft-tour-h"><span class="ft-tour-ic">${p.ic}</span><b>${p.t}</b><span class="ft-tour-n">${idx} de ${PASSOS.length-2}</span></div>
+      <div class="ft-tour-x">${p.x}</div>${pontos()}
+      <div class="ft-tour-b"><button type="button" class="nao" data-t="pular">Pular</button>${idx>1?`<button type="button" class="nao vol" data-t="volta" aria-label="Voltar">←</button>`:''}<button type="button" class="sim" data-t="prox">Próximo →</button></div>`;
+  }
+
+  function buraco(r){
+    const W=innerWidth,H=innerHeight;
+    if(!r) return `path(evenodd,"M0 0H${W}V${H}H0Z")`;
+    const x=r.x,y=r.y,w=r.w,h=r.h,k=Math.min(r.rad,w/2,h/2);
+    return `path(evenodd,"M0 0H${W}V${H}H0Z M${x+k} ${y}H${x+w-k}A${k} ${k} 0 0 1 ${x+w} ${y+k}V${y+h-k}A${k} ${k} 0 0 1 ${x+w-k} ${y+h}H${x+k}A${k} ${k} 0 0 1 ${x} ${y+h-k}V${y+k}A${k} ${k} 0 0 1 ${x+k} ${y}Z")`;
+  }
+  function reposicionar(){
+    if(!raiz) return;
+    const veu=raiz.querySelector('.ft-tour-veu'), anel=raiz.querySelector('.ft-tour-anel'), card=raiz.querySelector('.ft-tour-card');
+    const el=ultimoAlvo; let r=null;
+    if(el&&visivel(el)){
+      const b=el.getBoundingClientRect(), pad=8;
+      const rad=(parseFloat(getComputedStyle(el).borderTopLeftRadius)||14)+pad;
+      r={x:Math.max(4,b.left-pad),y:Math.max(4,b.top-pad),w:Math.min(innerWidth-8,b.width+pad*2),h:b.height+pad*2,rad};
+    }
+    veu.style.clipPath=veu.style.webkitClipPath=buraco(r);
+    raiz.classList.toggle('centro',!r);
+    if(r){ Object.assign(anel.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',borderRadius:r.rad+'px',opacity:1}); }
+    else anel.style.opacity=0;
+    // balão: abaixo do alvo se couber, senão acima; no meio quando não há alvo
+    const cw=Math.min(innerWidth-24,400); card.style.width=cw+'px';
+    const ch=card.offsetHeight, m=14;
+    let left,top;
+    if(!r){ left=(innerWidth-cw)/2; top=Math.max(16,(innerHeight-ch)/2); }
+    else{
+      left=Math.min(Math.max(12,r.x+r.w/2-cw/2),innerWidth-cw-12);
+      const abaixo=innerHeight-(r.y+r.h), acima=r.y;
+      if(abaixo>=ch+m+10) top=r.y+r.h+m;
+      else if(acima>=ch+m+10) top=r.y-ch-m;
+      else top=Math.max(12,innerHeight-ch-12);
+    }
+    card.style.left=left+'px'; card.style.top=top+'px';
+  }
+  function ir(n){
+    if(n<0||n>=PASSOS.length) return;
+    idx=n; const p=PASSOS[idx];
+    const el=acharAlvo(p); ultimoAlvo=el;
+    mostrarAlvo(el);
+    const card=raiz.querySelector('.ft-tour-card'), inn=raiz.querySelector('.ft-tour-in');
+    card.classList.remove('entra'); void card.offsetWidth;
+    inn.innerHTML=conteudo(p);
+    card.classList.add('entra');
+    requestAnimationFrame(()=>{ reposicionar(); const f=card.querySelector('.sim'); if(f) try{ f.focus({preventScroll:true}); }catch(e){} });
+    try{ window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.ftHaptic&&window.webkit.messageHandlers.ftHaptic.postMessage('leve'); }catch(e){}
+  }
+  async function ligarAvisos(b){
+    b.disabled=true; b.textContent='⏳ Ligando…';
+    let ok=false; try{ ok=await ftAtivarAvisos(); }catch(e){}
+    b.outerHTML=ok?`<div class="ft-tour-ok">✅ Avisos ligados!</div>`:`<div class="ft-tour-ok aviso">Não deu agora. Dá para ligar depois em Ajustes → Avisos.</div>`;
+    requestAnimationFrame(reposicionar);
+  }
+  function fechar(concluiu){
+    if(!raiz) return;
+    if(concluiu){
+      try{ S.tourVisto=true; save(); }catch(e){}
+      lsS('ft11_tour','1');
+      lsS('ft10_conv_ate',String(Date.now()+3*86400000)); // não chama o convite logo em seguida
+      try{ showToast('👍 Tutorial concluído'); }catch(e){}
+    } else {
+      ssS('ft11_pulou','1');
+      try{ showToast('Tudo bem! O tutorial aparece de novo na próxima vez.'); }catch(e){}
+    }
+    const r=raiz; raiz=null; r.classList.add('sai');
+    document.removeEventListener('keydown',tecla); removeEventListener('resize',reposicionar);
+    setTimeout(()=>{ r.remove(); document.documentElement.classList.remove('ft-tour-on'); },reduz?0:320);
+    tour=null;
+  }
+  window.ftTutorial=function(forcar){
+    if(raiz) return;
+    if(!forcar&&!podeComecar()) return;
+    const c=$('ft-conv'); if(c) c.remove();
+    try{ if(document.body.classList.contains('ft-sec')&&typeof ftTelaInicio==='function') ftTelaInicio(); }catch(e){}
+    try{ window.scrollTo(0,0); }catch(e){}
+    montar(); ir(0);
+  };
+
+  // ════ quando começar sozinho ════
+  function algoAberto(){
+    return !!document.querySelector('.mbk.op,.ft-sheet-bk.op,#ft-aj.op,#ft-busca.op,.ft-undo.show')||
+      (($('banner-update')||{}).style||{}).display==='block'||($('ls')&&getComputedStyle($('ls')).display!=='none');
+  }
+  function podeComecar(){
+    if(!logado()||!S||!S.ultimaAt) return false;
+    if(S.tourVisto===true) return false;
+    if(ssG('ft11_pulou')) return false;
+    if(document.body.classList.contains('ft-sec')) return false;
+    if(document.visibilityState==='hidden') return false;
+    return !algoAberto();
+  }
+  // espera tudo carregar e nenhuma janela aberta por 2 segundos seguidos; tenta por até 5 minutos
+  let tentativas=0, livre=0;
+  const vigia=setInterval(()=>{
+    if(raiz||S&&S.tourVisto===true||++tentativas>300){ clearInterval(vigia); return; }
+    livre=podeComecar()?livre+1:0;
+    if(livre>=2){ clearInterval(vigia); ftTutorial(false); }
+  },1000);
+
+  // O "Aviso importante" antigo (recuperar dados / saldo manual) sai: o tutorial explica o saldo.
+  try{ window.checkUpdateBanner=function(){}; }catch(e){}
+
+  // ════ explicação da renda extra onde ela é usada ════
+  function dicaExtra(){
+    const mh=document.querySelector('#mbk-extras .mhead');
+    if(mh&&!$('ft-ex-dica')){
+      const d=document.createElement('div'); d.id='ft-ex-dica'; d.className='ft-ex-dica';
+      d.innerHTML='<b>💡 Extra é dinheiro que entra uma vez só</b>: bico, venda, presente, reembolso. Ele soma no saldo na hora e <b>não se repete</b>. O que você recebe toda semana ou todo mês (salário) é a <b>sua renda</b>, que fica no "Recebo R$ … toda …".';
+      mh.insertAdjacentElement('afterend',d);
+    }
+    const be=document.querySelector('.btn-extra');
+    if(be&&!$('ft-ex-mini')){
+      const s=document.createElement('div'); s.id='ft-ex-mini'; s.className='ft-ex-mini';
+      s.textContent='Extra = entrou uma vez (não se repete)';
+      be.insertAdjacentElement('afterend',s);
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',dicaExtra); else dicaExtra();
+  setTimeout(dicaExtra,3000);
 })();
 </script>
 
