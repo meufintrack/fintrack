@@ -9839,5 +9839,40 @@ já cadastradas. Compras novas no cartão não entram nesta conta.</div>
 })();
 </script>
 
+<script>
+// ═════════ FT2 — Lote 14: o dia de vencimento vem da data da 1ª parcela (regra do Vinni, 28/12/2026) ═════════
+// Antes: parcela sem "dia de vencimento" aparecia na pasta mas nunca na agenda.
+// Ordem: dia digitado > dia da 1ª parcela > dia no nome da pasta ("Mari dia 02"). Só preenche diaVenc vazio.
+(function(){
+  'use strict';
+  const diaDaData=iso=>{ const m=/^\d{4}-\d{2}-(\d{2})$/.exec(String(iso||'')); const d=m?parseInt(m[1],10):0; return d>=1&&d<=31?d:null; };
+  const diaDaPasta=nome=>{ const m=/(?:^|\s)(\d{1,2})\s*$/.exec(String(nome||'')); const d=m?parseInt(m[1],10):0; return d>=1&&d<=31?d:null; };
+  function preencher(){
+    (S.parcelas||[]).forEach(p=>{
+      if(p.diaVenc) return;
+      const pa=p.pastaId&&(S.pastas||[]).find(x=>x.id===p.pastaId);
+      const d=diaDaData(p.dataIni)||(pa?diaDaPasta(pa.nome):null);
+      if(d) p.diaVenc=d;
+    });
+  }
+  // antes de salvar e antes de desenhar: agenda, pasta, avisos e previsão ficam iguais
+  ['save','updAll','updKPIs','renderAgenda','renderParcelas'].forEach(nome=>{
+    const orig=window[nome]; if(typeof orig!=='function'||orig._ft14) return;
+    const novo=function(){ try{ preencher(); }catch(e){ console.error('FT14',e); } return orig.apply(this,arguments); };
+    novo._ft14=true; window[nome]=novo;
+  });
+  // nas telas: escolheu a data da 1ª parcela → o dia já aparece preenchido (dá pra trocar; dia digitado à mão fica)
+  const PARES={'p-ini':'p-dia-venc','ep-ini':'ep-dv','mp-i':'mp-dv'};
+  const aoMudar=e=>{
+    const ini=e.target, dv=ini&&PARES[ini.id]&&document.getElementById(PARES[ini.id]); if(!dv) return;
+    const d=diaDaData(ini.value); if(!d) return;
+    const atual=parseInt(dv.value)||null;
+    if(atual&&String(atual)!==dv.dataset.ft14&&atual!==diaDaData(ini.defaultValue)) return;
+    dv.value=d; dv.dataset.ft14=String(d);
+  };
+  document.addEventListener('input',aoMudar); document.addEventListener('change',aoMudar);
+})();
+</script>
+
 </body>
 </html>
